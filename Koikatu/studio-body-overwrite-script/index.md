@@ -49,4 +49,4 @@ Studio 中以 <kbd>O</kbd> 鍵觸發
 
 ## 下載位置
 
-<https://cloud.maki0419.com/s/sxp596jEzfapnzL>
+<https://share.maki0419.com/s/nkNqyma2aSWdjBuE6ct6h9kKJ3GXr1mMJA2AcU3MYR2LPR7nT9NFUZWyV2PyUEVS2Mqp76z/>

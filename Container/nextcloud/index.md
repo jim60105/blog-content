@@ -2,7 +2,7 @@
 title = "[Docker] Nextcloud 自有雲建置"
 description = "以 Docker 建置 Nextcloud，作為檔案主機或圖片主機使用"
 date = 2020-07-03T21:38:00.163Z
-updated = "2024-10-13T17:44:41.166Z"
+updated = "2026-10-28T13:45:02.310Z"
 draft = false
 aliases = [ "/2020/07/docker-nextcloud.html" ]
 
@@ -44,8 +44,7 @@ hot = true
 
 且我的 Nextcloud 同時做為檔案主機和圖片主機
 
-所以不只圖片，分享檔案再也不用和該死的百毒網盤大眼瞪小眼 wwww  
-而效果，試試看這條網址: <https://cloud.maki0419.com/s/RDFmcPoi3gZ6kmq>
+所以不只圖片，分享檔案再也不用和該死的百毒網盤大眼瞪小眼 wwww
 
 這是我花一週做出的專案，docker 真心好玩 (ㆆᴗㆆ)
 

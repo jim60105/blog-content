@@ -159,7 +159,7 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 > 我也在這裡分享自己的有趣作品，觀迎參觀看看😋
 >
 > ---
-> <https://cloud.maki0419.com/s/zA9ArA7WdtDWE7f>
+> <https://share.maki0419.com/s/wwZbqhYnQKoMSZNiEWzw6QdJp8Jc1r6YvBfCQK9VqNEHBpzKoS48rTQH/>
 
 **最後，別忘了回來跟我分享你的創作經歷**。你對「垃圾小說產生器」有什麼看法？它如何改變了你對 AI 創作的認知？你是否發現了某個它無法創作的題材？你的回饋對我來說非常寶貴，也可能幫助我在未來改進這個工具。
 

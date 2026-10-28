@@ -142,4 +142,4 @@ KK\_CoordinateLoadOption (**我**): 實作了遊戲內服裝、飾品資料的�
 
 ## 下載位置
 
-<https://cloud.maki0419.com/s/c53d9Cqo4cSG4cy>
+<https://share.maki0419.com/s/GweRmTz23X5cCcAwn6eLtLjqpUkSr4ANHU1AwwpBtygGaXyagtSA/>

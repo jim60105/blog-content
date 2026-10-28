@@ -527,9 +527,6 @@ This page is only for logging, please go to this link for download and other det
   <ol style="text-align: left;">
     <li>
       在COBOC上的換衣邏輯錯誤，並補上換衣邏輯圖
-      <div style="clear: both; text-align: center;">
-        <a href="https://img.maki0419.com/blog/COBOC_Change_Logic.png" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="265" data-original-width="589" src="https://img.maki0419.com/blog/COBOC_Change_Logic.png" /></a>
-      </div>
     </li>
     <li>清空Acc會造成MaterialEditor資料丟失</li>
     <li>

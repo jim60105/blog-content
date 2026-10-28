@@ -31,10 +31,10 @@ card = "../preview/demo20.png"
 * 此文件夾內的所有 \*.csv 文件都會讀入，不限單一文件的設定數量
 * 格式和範例如下:  
 
-  | 位置     | Group Number | 文字                                |  
+  | 位置 | Group Number | 文字 |  
   | ------ | ------------ | --------------------------------- |  
-  | Before | 0            | !123123!                          |  
-  | After  | 5555         | Some text or long long sentences. |
+  | Before | 0 | !123123! |  
+  | After | 5555 | Some text or long long sentences. |
 
   * 位置: 控制此項顯示在清單首或是清單尾，填入「Before」或「After」
   * Group Number: 此文字之上層群組編號
@@ -54,4 +54,4 @@ card = "../preview/demo20.png"
 
 ## 下載位置
 
-<https://cloud.maki0419.com/s/JMMy9EQf2G5gJDE>
+<https://share.maki0419.com/s/UDYeVJsdUd8DKFX8H6Uuk3dg51bZueqxn4Nr4N9BiNNwtHic82kSEAhmNNppdS1a3Y9a/>
