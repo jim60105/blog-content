@@ -12,6 +12,9 @@ licenses = [ "GFDL 1.3" ]
 [extra]
 card = "preview.png"
 withAI = "本篇文章和 Claude Fable 5.2、Claude Opus 5.5 協作撰寫"
+
+  [extra.comments]
+  id = "auhg5o5v33oy002o"
 +++
 
 從 2020 年開始，我把戀活外掛放在自家 NAS 的 Nextcloud 上分享。上個月 PHP 爆出重大漏洞，我乾脆把 Nextcloud 關掉，把檔案搬到 Cloudflare R2，再用我自己寫的 [Simple R2 Share][repo] 產生分享頁。這套工具的程式碼已經開源。這篇文章記錄我搬家的理由和架構上的取捨，後半段是部署與設定步驟。
