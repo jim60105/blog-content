@@ -10,7 +10,8 @@ tags = [ "Cloudflare", "S3" ]
 licenses = [ "GFDL 1.3" ]
 
 [extra]
-withAI = "本篇文章和 Claude Fable 5.2 協作撰寫"
+card = "preview.png"
+withAI = "本篇文章和 Claude Fable 5.2、Claude Opus 5.5 協作撰寫"
 +++
 
 從 2020 年開始，我把戀活外掛放在自家 NAS 的 Nextcloud 上分享。上個月 PHP 爆出重大漏洞，我乾脆把 Nextcloud 關掉，把檔案搬到 Cloudflare R2，再用我自己寫的 [Simple R2 Share][repo] 產生分享頁。這套工具的程式碼已經開源。這篇文章記錄我搬家的理由和架構上的取捨，後半段是部署與設定步驟。
@@ -82,12 +83,12 @@ Cloudflare R2 是 S3 相容的物件儲存服務。R2 的儲存桶可以開啟�
 ## 畫面截圖
 
 <figure>
-{{ image(url="https://raw.githubusercontent.com/jim60105/simple-r2-share/master/docs/share-page.png", alt="Simple R2 Share 分享頁，上方顯示資料夾名稱、檔案數量與打包下載按鈕，中間是可展開的檔案樹，下方是渲染後的 README") }}
+{{ image(url="preview.png", alt="Simple R2 Share 分享頁，上方顯示資料夾名稱、檔案數量與打包下載按鈕，中間是可展開的檔案樹，下方是渲染後的 README") }}
 <figcaption>分享頁</figcaption>
 </figure>
 
 <figure>
-{{ image(url="https://raw.githubusercontent.com/jim60105/simple-r2-share/master/docs/admin-page.png", alt="Simple R2 Share 管理頁，資料夾樹上每個資料夾有繼承、分享、分享含子資料夾與排除四個選項，底部是儲存列") }}
+{{ image(url="admin-page.png", alt="Simple R2 Share 管理頁，資料夾樹上每個資料夾有繼承、分享、分享含子資料夾與排除四個選項，底部是儲存列") }}
 <figcaption>管理頁</figcaption>
 </figure>
 
