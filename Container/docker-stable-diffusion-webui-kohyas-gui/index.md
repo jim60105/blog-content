@@ -80,7 +80,7 @@ Stable Diffusion WebUI 的對照組[是它](https://github.com/AbdBarho/stable-d
 > 如果你不認識它們，推薦先看這篇影片
 >
 > ---
-> {{ youtube(id="3pdtwip-wNQ") }}
+> {{<youtube id="3pdtwip-wNQ" />}}
 
 ## 🚀 準備好讓你的 Docker 支援 GPU
 

@@ -32,7 +32,7 @@ featured = true
 
 使用 Angular 實現 OpenID Connect (OIDC) 登入，網路上的教學大都是使用隱含流程 (Implicit flow)。  
 隱含流程不需要後端，適合 Angular 這種純前端應用。  
-它的設定比較簡單，設備維護成本低，但相較於授權碼流程 (Authorization code flow) 來說{{cr(body="隱含流程的安全性較低")}}。
+它的設定比較簡單，設備維護成本低，但相較於授權碼流程 (Authorization code flow) 來說{% <cr> %}隱含流程的安全性較低{% </cr> %}。
 
 在較為大型的 Angular 應用程式專案中，常會搭配後端 API 以處理資料庫或是複雜的應用邏輯。  
 或許你不會為了 OIDC 而多開一台後端伺服器，但倘若只是把授權碼流程的一部份搬到現有的後端 API，這就成為了一個划算的決定。

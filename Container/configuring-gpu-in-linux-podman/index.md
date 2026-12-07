@@ -17,7 +17,7 @@ withAI = "本篇文章透過「[筆韻智匠 Quill Sage🖋️✨](https://www.c
 +++
 ## 前言
 
-上個月我從 Windows 跳槽到了 Fedora 重裝系統時深入研究了「如何在 Linux 環境設定 Podman」這個課題。以前在寫[個人專案文件](https://github.com/jim60105/docker-stable-diffusion-webui?tab=readme-ov-file#-get-your-docker-ready-for-gpu-support)時碰到 Linux 總是輕輕帶過，「Linux 使用者知道自己在做什麼😉」，放個連結交差了事。然而實際輪到自己安裝時果然還是會遇到值得記錄下來的小挑戰{{ch(body="小地雷")}}。
+上個月我從 Windows 跳槽到了 Fedora 重裝系統時深入研究了「如何在 Linux 環境設定 Podman」這個課題。以前在寫[個人專案文件](https://github.com/jim60105/docker-stable-diffusion-webui?tab=readme-ov-file#-get-your-docker-ready-for-gpu-support)時碰到 Linux 總是輕輕帶過，「Linux 使用者知道自己在做什麼😉」，放個連結交差了事。然而實際輪到自己安裝時果然還是會遇到值得記錄下來的小挑戰{% <ch> %}小地雷{% </ch> %}。
 
 這篇文章將講述如何設定 [Podman](https://podman.io/)、[Podman Compose](https://github.com/containers/podman-compose)、[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html)、[Container Device Interface (CDI)](https://github.com/cncf-tags/container-device-interface)，以便能夠在容器中使用 GPU。我會詳細介紹從安裝到設定的所有步驟，並分享一些實際應用的例子。無論你是初學者還是有經驗的使用者，希望這篇文章能為你在 Podman 容器的探索中提供幫助。
 
@@ -27,7 +27,7 @@ withAI = "本篇文章透過「[筆韻智匠 Quill Sage🖋️✨](https://www.c
 
 ### Podman 是什麼?
 
-{% crt() %}
+{% <crt> %}
 
 ```
 $ podman run quay.io/podman/hello
@@ -57,7 +57,7 @@ X/Twitter: @Podman_io
 Mastodon:  @Podman_io@fosstodon.org
 ```
 
-{% end %}
+{% </crt> %}
 
 Podman 是一款功能強大的容器管理工具，專門用於處理 OCI 容器的建立、管理和執行。它的指令介面與 Docker 相似，這意味著 Docker 使用者可以輕鬆上手。Podman 最大的特點是採用無背景程式 (Daemonless) 的架構，讓容器管理更加安全和高效。使用者可以直接 rootless 啟動容器，而不需要擔心有個背景程式需要持續運作，或是需要有管理員權限才能運行容器。
 
@@ -76,7 +76,7 @@ Podman 作為一個開源專案，提供了更安全、更靈活的容器管理�
 > 延伸閱讀
 >
 > ---
-> {{ youtube(id="dD691zzC3kk") }}
+> {{<youtube id="dD691zzC3kk" />}}
 > [What is Podman? | Redhat.com](https://www.redhat.com/en/topics/containers/what-is-podman)
 
 ### 改用 Podman 就對了嗎？
@@ -88,7 +88,7 @@ Podman 作為一個開源專案，提供了更安全、更靈活的容器管理�
 但如果你是在 RHEL/Fedora 上運行容器，我誠摯的推薦你嘗試 Podman。萬一遇到了 Podman 無法解決的問題時，請記得
 
 <figure>
-{{ image(url="我全都要.webp", alt="我全都要", no_hover=true, no_srcset=true) }}
+{{<image url="我全都要.webp" alt="我全都要" no_hover={true} no_srcset={true} />}}
 <figcaption>你可以兩個都裝，它們不衝突</figcaption>
 </figure>
 
@@ -96,10 +96,10 @@ Podman 作為一個開源專案，提供了更安全、更靈活的容器管理�
 
 ### 安裝 Podman
 
-對於 Fedora 或 RHEL 系統的使用者來說，有個好消息：{{cg(body="Podman 已經跟你的系統整合在一起了。")}}
+對於 Fedora 或 RHEL 系統的使用者來說，有個好消息：{% <cg> %}Podman 已經跟你的系統整合在一起了。{% </cg> %}
 
 這真的是個好消息。  
-在某一些公司 {{ch(body="尤其是金融業")}} 安裝軟體是一件麻煩的事情，可能要送申請、跑簽核...  
+在某一些公司 {% <ch> %}尤其是金融業{% </ch> %} 安裝軟體是一件麻煩的事情，可能要送申請、跑簽核...  
 而現在，RHEL 主機裝好了？ Podman 就在那裡了。
 
 不過，如果出於某些原因你的系統上沒有 Podman，或者你想確保使用的是最新版本，你可以使用以下指令輕鬆安裝：
@@ -126,12 +126,12 @@ sudo flatpak install flathub io.podman_desktop.PodmanDesktop
 
 當你安裝完 Podman Desktop 後，你可能會在它的 Extension 中發現一個預先安裝的 Compose Extension。
 
-{{ image(url="1.png", alt="Podman Compose Extension") }}
+{{<image url="1.png" alt="Podman Compose Extension" />}}
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 這裡有一個小陷阱：  
 **這個 Podman Compose Extension 實際上安裝的是 Docker Compose，而不是 Podman Compose。**
-{% end %}
+{% </alert> %}
 
 雖然 Docker Compose 可以與 Podman 一起運行，但它們之間的相容性並不完美。特別是在使用 GPU 時，會出現一些問題。Docker Compose 無法成功地讓 Podman 使用 GPU。
 
@@ -218,9 +218,9 @@ sudo dnf install -y nvidia-container-toolkit
 
 ### 設定 CDI (Container Device Interface)
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 在每次更新 NVIDIA 驅動後都需要重新執行此指令生成新的 CDI 規範文件。
-{% end %}
+{% </alert> %}
 
 CDI 允許容器管理器以標準化的方式將設備（如 GPU）暴露給容器。這裡是 [NVIDIA 提供的說明文件](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)。設定它其實蠻簡單的，總共只有一條指令，生成 CDI 規範文件：
 
@@ -285,7 +285,7 @@ GPU 0: NVIDIA GeForce RTX 3060 (UUID: GPU-6e9cf2fe-a071-933b-32ff-388b189925ec)
 
 ### [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui)
 
-{{ image(url="/Container/docker-stable-diffusion-webui-kohyas-gui/stable-diffusion-webui.png", alt="Stable Diffusion WebUI") }}
+{{<image url="/Container/docker-stable-diffusion-webui-kohyas-gui/stable-diffusion-webui.png" alt="Stable Diffusion WebUI" />}}
 
 Stable Diffusion WebUI 是一個強大的 AI 圖像生成工具。它基於 Stable Diffusion 模型，提供了一個用戶友好的網頁界面，讓你可以輕鬆創建令人驚嘆的 AI 生成圖像。這個工具重度依賴 GPU 來進行快速的圖像生成，因此是測試我們 GPU 設定的絕佳選擇。
 
@@ -298,7 +298,7 @@ Stable Diffusion WebUI 是一個強大的 AI 圖像生成工具。它基於 Stab
 
 ### [WhisperX](https://github.com/m-bain/whisperX)
 
-{{ image(url="/AI/whisperx/preview.png", alt="WhisperX") }}
+{{<image url="/AI/whisperx/preview.png" alt="WhisperX" />}}
 
 WhisperX 是一個革命性的自動語音識別工具，提供高速轉錄、詞級時間戳和講話者分離功能。它基於 OpenAI 的 Whisper 模型，但在速度和功能上有顯著提升。WhisperX 使用 faster-whisper 作為後端，能夠在保持高準確度的同時，實現驚人的 70 倍轉錄速度。它還整合了語者分離功能，可以區分不同的說話者，這使得它非常適合處理多人對話或訪談的音檔。
 

@@ -27,18 +27,18 @@ card = "banner.png"
 
 <!-- more -->
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 等等，把測試寫在 Containerfile 裡不會讓映像檔變超大嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這就是多階段建構的神奇之處啦！test 階段執行測試，report 階段提取結果，最後的 final 階段只打包生產環境需要的程式碼。測試工具完全不會進到最終映像檔裡。
-{% end %}
+{% </chat> %}
 
 ## 問題場景：平台特定的 CI/CD 困境
 
 <figure>
-{{ image(url="works-on-my-machine-v2-2025-jon-galloway-2-1.png", alt="Works on My Machine badge", no_hover=true, end=true, href="https://blog.codinghorror.com/the-works-on-my-machine-certification-program/") }}
+{{<image url="works-on-my-machine-v2-2025-jon-galloway-2-1.png" alt="Works on My Machine badge" no_hover={true} end={true} href="https://blog.codinghorror.com/the-works-on-my-machine-certification-program/" />}}
 </figure>
 
 在現代軟體開發中，我們經常面臨這些挑戰：
@@ -86,9 +86,9 @@ graph LR
 - **report**：從 test 階段複製測試結果到空映像檔，供 Pipeline 提取
 - **final**：從 base 重新開始，再從 build 提取執行檔產出，僅包含生產環境需要的檔案
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 重點來了！test 和 final 雖然都從前面的階段延伸出來，但彼此完全獨立。test 階段會有完整的測試工具和結果檔案，final 階段則乾乾淨淨，只留下執行程式需要的東西。
-{% end %}
+{% </chat> %}
 
 ## 實作：Python 專案範例
 
@@ -284,17 +284,17 @@ COPY --from=test /app/coverage.xml /
 
 `scratch` 是一個空映像檔，不包含任何檔案系統。這樣建立的 report stage 只有我們明確複製的測試結果檔案，映像檔大小僅幾 KB。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 欸等一下，為什麼要特別弄一個 report stage？直接從 test stage 拿結果不就好了？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 好問題！主要原因是配合 `--output` flag 使用。
 
 當你用 `--output type=local` 提取檔案時，它會輸出整個 stage 的所有檔案。test stage 包含完整的測試環境、套件、原始碼等，包含很多東西。但 report stage 從 `scratch` 開始，只有我們明確 `COPY` 的測試結果檔案，輸出就只會包含這些報告檔案。
 
 這就是為什麼我特別設計了這個階段。
-{% end %}
+{% </chat> %}
 
 ### 本機執行流程
 
@@ -363,7 +363,7 @@ buildah bud --layers --target report --tag my-app:report .
 
 `--layers` 參數讓 buildah 保留中間層快取。當你建構 report stage 時，它發現 test stage 的所有層級都已經快取，直接重用即可，不需要重新執行測試。這在 CI/CD Pipeline 中特別重要，可以避免不必要的重複建構。
 
-### 提取測試結果 {#提取測試結果}
+### 提取測試結果 {% raw %}{#提取測試結果}{% endraw %}
 
 這個章節詳細說明如何從 report stage 提取測試結果檔案。根據你的環境和需求，可以選擇以下任一方法。
 
@@ -534,11 +534,11 @@ steps:
 
 程式碼指令只有兩行，而且這個 Pipeline 可以輕易移植到任何支援容器的 CI/CD 平台。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 有沒有發現？這個 Pipeline 完全不用裝 Python、不用 pip install、不用設定測試框架，不會依賴各個 Agent/Runner 的環境。
 
 所有複雜的邏輯都包在 Containerfile 裡了，Pipeline 只要做兩件事：「建構容器」跟「發布結果」。
-{% end %}
+{% </chat> %}
 
 ### GitHub Actions 移植範例
 
@@ -566,13 +566,13 @@ steps:
 
 下個專案如果改用 GitHub Actions，只需要換掉發布測試結果的 action，建構邏輯完全不用改。同樣的 Containerfile 可以直接沿用。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 等等，你是說這個流程在哪都跑的完全一樣？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 沒錯，一模一樣！這就是整個方案最厲害的地方。不管你在哪裡執行，Containerfile 都定義了統一的建構流程。本機跟雲端用的邏輯、Python 版本、套件版本全部相同。
-{% end %}
+{% </chat> %}
 
 ## 故障排除
 
@@ -624,9 +624,9 @@ buildah bud --layers --target report --tag my-app:report .
 
 **可追溯性與可重現性**：每次建構都基於同一份 Containerfile，版本控制讓你可以追溯任何歷史建構的確切環境。需要重現三個月前的某次建構？只要 checkout 對應的 git commit，執行相同的 build 指令即可。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這個方案並非萬靈丹，它需要團隊對容器技術有一定的理解。但投入學習成本後，你會發現它帶來的一致性遠超預期。從此你的 CI/CD 不再綁定特定平台，而是真正可移植、可重現的建構流程。
-{% end %}
+{% </chat> %}
 
 [^2]: [RUN --mount | Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/#run---mount)
 [^3]: [\[RFE\] Add support for `--link` in `COPY_ADD` · Issue #4325 · containers/buildah](https://github.com/containers/buildah/issues/4325#issuecomment-3251167324)

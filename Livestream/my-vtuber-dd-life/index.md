@@ -76,8 +76,8 @@ hot = true
 
 ### Youtube 影片截選播放清單
 
-{{youtube (id="xuc4Buob22o") }}
-{{ch (body="這是我寫的")}}
+{{<youtube id="xuc4Buob22o" />}}
+{% <ch> %}這是我寫的{% </ch> %}
 
 這是截選播放清單擴充功能，在 Youtube/Onedrive/GoogleDrive/TwitCasting 上直接播放「起始\~ 結束時間」影片片段。  
 此工具專門設計來聽 Vtuber 的歌枠，這是我對於歌回烤肉的程式解
@@ -116,15 +116,15 @@ Youtube 上缺功能? 自己寫就好啦！
 > ---
 > <https://gist.github.com/jim60105/43b2c53bb59fb588e351982c1a14e273>
 
-我平常一邊做事一邊放著聽歌枠，在唱完一首歌後要幫 vtuber 拍手，做事要打斷就有點懶得拍手。後來就寫了這個，{{cg(body="將拍手行為自動化！")}}
+我平常一邊做事一邊放著聽歌枠，在唱完一首歌後要幫 vtuber 拍手，做事要打斷就有點懶得拍手。後來就寫了這個，{% <cg> %}將拍手行為自動化！{% </cg> %}
 
 基本上它是「**別人拍手時跟著一起拍**」的設計。也能改變觸發語句和發送語句，把它變成自動打 call 功能。
 
 我有加了一些判斷條件讓它盡量不誤觸發。使用前請依需求調整設定區塊。
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 使用時請自行負責，不要讓它變成垃圾留言產生器。
-{% end %}
+{% </alert> %}
 
 #### Twitch 自動拍手機器
 
@@ -142,7 +142,7 @@ Youtube 上缺功能? 自己寫就好啦！
 > ---
 > <https://greasyfork.org/zh-TW/scripts/447599-yt-live-chat-emoji-copy-tool>
 
-如果你曾經試著複製別人在 Youtube 聊天室發的貼圖，你會發現{{cr(body="貼圖是無法複製貼上的")}}。  
+如果你曾經試著複製別人在 Youtube 聊天室發的貼圖，你會發現{% <cr> %}貼圖是無法複製貼上的{% </cr> %}。  
 只要安裝這個腳本就能解決問題囉，它會為你自動轉換。
 
 #### YTBetter
@@ -158,9 +158,9 @@ Youtube 上缺功能? 自己寫就好啦！
 
 直播主常常會鎖時間軸不讓你往回拉，以備在發生事故時能降低風險，但其實**鎖時間軸並不是安全性操作**。防君子不防小人，修改前端就能破解的東西毫無安全性可言，**而且還有能[從直播起始錄影](@/Livestream/youtube-download-ytdlp-ffmpeg/index.md#live-from-start)的工具喔！**
 
-{% alert(caution=true) %}
-如果有 Vtuber 看見了請記住 —— 萬一不幸出事故，請你{{cr(body="立刻")}}把直播切掉，並且到 Youtube 後台{{cr(body="刪檔")}}。從出事到刪檔的空窗時間 = 影片備份時間，完全不存在鎖了回放很安全這回事。
-{% end %}
+{% <alert caution={true}> %}
+如果有 Vtuber 看見了請記住 —— 萬一不幸出事故，請你{% <cr> %}立刻{% </cr> %}把直播切掉，並且到 Youtube 後台{% <cr> %}刪檔{% </cr> %}。從出事到刪檔的空窗時間 = 影片備份時間，完全不存在鎖了回放很安全這回事。
+{% </alert> %}
 
 ### Stylebot
 
@@ -203,7 +203,7 @@ Twitcasting 這什麼垃圾 UI ，完全無法接受。
 * Live History 兩邊超大留白，讓中間的影片資訊超小
 * 多餘的 banner 和影片上方的分類標籤，這對舊用戶只是干擾
 
-我改過的 UI 較為擁擠，但{{cg(body="把所有功能都擠進可視範圍")}}，而且還{{cg(body="加大了影片尺寸")}}
+我改過的 UI 較為擁擠，但{% <cg> %}把所有功能都擠進可視範圍{% </cg> %}，而且還{% <cg> %}加大了影片尺寸{% </cg> %}
 
 Before
 
@@ -218,7 +218,7 @@ After
 > 小提醒
 >
 > ---
-> 只要「**在別的網站上**用 iframe 觀看 Youtube 直播」，就{{cr(body="無法投 SC")}}。
+> 只要「**在別的網站上**用 iframe 觀看 Youtube 直播」，就{% <cr> %}無法投 SC{% </cr> %}。
 
 ### Holodex
 
@@ -230,7 +230,7 @@ After
 Holodex 可以做到複雜的版面設定，而且還能做音訊管理。
 
 <figure>
-{{ image(url="holodex.png", alt="Holodex") }}
+{{<image url="holodex.png" alt="Holodex" />}}
 
 <figcaption><a href="https://home.gamer.com.tw/artwork.php?sn=5105969" rel="nofollow" style="text-decoration: none;" target="_blank">圖片出處</a></figcaption>
 </figure>
@@ -322,9 +322,9 @@ PowerToys 是很強大的工具包，其它的功能也推薦嘗試。
 
 對，便攜式螢幕，且它的一大優點在於觸控功能。
 
-我平常是雙螢幕工作者，這是第三個專門用來看 V 的小螢幕。我一邊做事一邊看 V，突然想要在聊天室打字互動的時候，我會{{cg(body="直接伸左手觸控聊天室輸入框")}}，然後打字輸入 <kbd>Enter</kbd>。這讓我的滑鼠不用移動過去再移回來，操作簡便很多。推薦加幾千選觸控式的型號。
+我平常是雙螢幕工作者，這是第三個專門用來看 V 的小螢幕。我一邊做事一邊看 V，突然想要在聊天室打字互動的時候，我會{% <cg> %}直接伸左手觸控聊天室輸入框{% </cg> %}，然後打字輸入 <kbd>Enter</kbd>。這讓我的滑鼠不用移動過去再移回來，操作簡便很多。推薦加幾千選觸控式的型號。
 
-另一個優點是這台{{cg(body="支援 DisplayLink 輸入")}}、 HDMI 輸入，換句話說，可以接電腦、接 Nintendo Switch、接 PS4 、**接幾乎所有的 Android 手機**。這個技術很重要，我甚至可以斷言，不支援 DisplayLink 的攜帶式螢幕都不推薦買。
+另一個優點是這台{% <cg> %}支援 DisplayLink 輸入{% </cg> %}、 HDMI 輸入，換句話說，可以接電腦、接 Nintendo Switch、接 PS4 、**接幾乎所有的 Android 手機**。這個技術很重要，我甚至可以斷言，不支援 DisplayLink 的攜帶式螢幕都不推薦買。
 
 這東西好用，真心不騙👍
 
@@ -387,7 +387,7 @@ https://yt3.googleusercontent.com/KHB...6gShhJz=s0
 <blockquote style="display: inline-block;">
   <div style="display: flex; align-items: center;">
     <div>
-      {{ image(url="tama.png", alt="笨狗", no_hover=true, transparent=true) }}
+      {{<image url="tama.png" alt="笨狗" no_hover={true} transparent={true} />}}
     </div>
     <div>
       <audio controls="" preload="metadata"

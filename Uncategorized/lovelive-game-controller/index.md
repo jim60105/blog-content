@@ -16,7 +16,7 @@ featured = true
 +++
 前幾天半夜看到了這位大大的影片
 
-{{youtube(id="GMdS6m_vSYg")}}
+{{<youtube id="GMdS6m_vSYg" />}}
 
 接著偶然又看到了這位大大的文章  
 <http://blog.udn.com/andy840119/12915121?f%5FUA=pc>  

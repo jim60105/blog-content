@@ -18,7 +18,7 @@ banner = "../preview/demo9.png"
 iscn = "iscn://likecoin-chain/QEHgpUPrvtcteiTiKfw0x5XpaECGGnHYzCjbgwsy9uw/2"
 hot = true
 +++
-{{ video(url="/Koikatu/preview/demo9.mp4", alt="FBI Open Up video", controls=true, loop=true, autoplay=true, muted=true) }}
+{{<video url="/Koikatu/preview/demo9.mp4" alt="FBI Open Up video" controls={true} loop={true} autoplay={true} muted={true} />}}
 
 * 此插件可依照原始角色，將她們轉變為小蘿莉
 * **支援替換模板角色**，例如:
@@ -29,13 +29,13 @@ hot = true
 
 <!-- more -->
 
-{{ youtube(id="0-286KH6ZQA") }}
+{{<youtube id="0-286KH6ZQA" />}}
 
 ## 使用說明
 
 [![](/Koikatu/preview/demo9-1.png)](/Koikatu/preview/demo9-1.png)
 
-1. 功能觸發圖標為一{{cr(body="紅色書包")}}，位置紀錄如下
+1. 功能觸發圖標為一{% <cr> %}紅色書包{% </cr> %}，位置紀錄如下
    * Studio: 位在「Add」→「女角色」
    * Maker: 位在正上方之「衣裝切換欄」的右側
    * Free H: 位在左上角的「服裝」子選單之中
@@ -47,7 +47,7 @@ hot = true
 4. 計算邏輯為: **新數據 = 原始數據 + ((模板數據 - 原始數據) \* Change Rate)**  
    此運算會套用至身體和臉部的所有數值  
    (大致上等於 Maker 中身體 \ 臉部頁籤最下面的所有陳列數值)
-5. ABMX 功能{{cr(body="沒有計算")}}，只能全部覆蓋，功能需要於設定中開啟。  
+5. ABMX 功能{% <cr> %}沒有計算{% </cr> %}，只能全部覆蓋，功能需要於設定中開啟。  
    **此功能設計用來三頭身化**
 
 ## Configure 設定說明
@@ -73,14 +73,14 @@ hot = true
    **主遊戲功能請單純作為附加功能視之**
 2. Free H 內沒有過場插圖；主遊戲沒有人物加亮動畫
 3. 模板角色可在 Configuration Manager 設定內更改，製作要點請見後述
-4. {{cr(body="如果不想要 FBI 影片，請移除 mp4 檔案即可")}}
+4. {% <cr> %}如果不想要 FBI 影片，請移除 mp4 檔案即可{% </cr> %}
 
 ## 模板角色製作指南
 
 * 請製作出一個**你心目中 100% 的角色存檔**，例如: 100% 的蘿莉、100% 的御姊
 * 對於 ABMX 數據，開啟功能後模板的 ABMX 是**完全覆蓋**對象人物，不受 Change Rate 影響  
   ABMX 請只用在特殊身形，**例如三頭身化**  
-  {{cr(body="製做普通的模板時請不要使用 ABMX")}}
+  {% <cr> %}製做普通的模板時請不要使用 ABMX{% </cr> %}
 * 建議扒光她所有的衣服和飾品，以降低存檔體積和降低電腦負擔
 
 ## 需求依賴

@@ -25,7 +25,7 @@ card = "preview.jpg"
 ### 舊架構的設計
 
 <figure>
-{{ image(url="RB760iGS.webp", alt="Mikrotik hEX S (RB760iGS)", no_hover=true) }}
+{{<image url="RB760iGS.webp" alt="Mikrotik hEX S (RB760iGS)" no_hover={true} />}}
 <figcaption>Mikrotik hEX S (RB760iGS)</figcaption>
 </figure>
 
@@ -34,7 +34,7 @@ card = "preview.jpg"
 ### 新架構的改變
 
 <figure>
-{{ image(url="FG-60F.png", alt="FortiGate 60F", no_hover=true) }}
+{{<image url="FG-60F.png" alt="FortiGate 60F" no_hover={true} />}}
 <figcaption>FortiGate 60F</figcaption>
 </figure>
 
@@ -123,7 +123,7 @@ SSL VPN Pool 為 `10.255.0.0/24`。VPN 客戶端連線後會從此網段獲得�
 ## 多 PPPoE 撥接策略
 
 <figure>
-{{ image(url="WAN_Interface.png", alt="FortiGate 60F WAN Interface", no_hover=true) }}
+{{<image url="WAN_Interface.png" alt="FortiGate 60F WAN Interface" no_hover={true} />}}
 <figcaption>FortiGate 60F WAN Interface</figcaption>
 </figure>
 
@@ -139,7 +139,7 @@ SSL VPN Pool 為 `10.255.0.0/24`。VPN 客戶端連線後會從此網段獲得�
 ### 流量路由策略（Policy-Based Routing）
 
 <figure>
-{{ image(url="Policy_Routes.png", alt="FortiGate 60F Policy Routes", no_hover=true) }}
+{{<image url="Policy_Routes.png" alt="FortiGate 60F Policy Routes" no_hover={true} />}}
 <figcaption>FortiGate 60F Policy Routes</figcaption>
 </figure>
 
@@ -148,7 +148,7 @@ FortiGate 使用 `Policy-Based Routing` 來決定流量走向（內部 IP → �
 ### 通訊埠轉發（Virtual IP）
 
 <figure>
-{{ image(url="VIP.png", alt="FortiGate 60F Virtual IP", no_hover=true) }}
+{{<image url="VIP.png" alt="FortiGate 60F Virtual IP" no_hover={true} />}}
 <figcaption>FortiGate 60F Virtual IP</figcaption>
 </figure>
 
@@ -212,7 +212,7 @@ FortiGate 使用 `Policy-Based Routing` 來決定流量走向（內部 IP → �
 ## DNS 伺服器設定
 
 <figure>
-{{ image(url="DNS.png", alt="FortiGate 60F DNS Server", no_hover=true) }}
+{{<image url="DNS.png" alt="FortiGate 60F DNS Server" no_hover={true} />}}
 <figcaption>FortiGate 60F DNS Server</figcaption>
 </figure>
 
@@ -223,7 +223,7 @@ FortiGate 使用 `Policy-Based Routing` 來決定流量走向（內部 IP → �
 ## Cloudflare DDNS
 
 <figure>
-{{ image(url="simple-cloudflare-ddns.webp", alt="Simple Cloudflare DDNS Updater", no_hover=true) }}
+{{<image url="simple-cloudflare-ddns.webp" alt="Simple Cloudflare DDNS Updater" no_hover={true} />}}
 <figcaption>Simple Cloudflare DDNS Updater</figcaption>
 </figure>
 

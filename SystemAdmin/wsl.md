@@ -76,10 +76,10 @@ Ref:
 
 #### 取代檔案總管中「Shift + 右鍵」→「在這裡開啟 Powershell 視窗」
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 我對這塊並沒有熟悉到能擔保不會改出問題  
 請自行斟酌
-{% end %}
+{% </alert> %}
 
 1. Win + R 開啟 `regedit`
 2. 找到路徑 `\HKEY_CLASSES_ROOT\Directory\Background\shell\Powershell\command`

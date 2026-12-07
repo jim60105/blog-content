@@ -28,7 +28,7 @@ archive = "IROA 身份長期處於未活動狀態"
 ### 簡介
 
 <aside>
-{{ image(url="RGB.webp", no_hover=true, transparent=true, no_srcset=true) }}
+{{<image url="RGB.webp" no_hover={true} transparent={true} no_srcset={true} />}}
 </aside>
 
 IROA 是 2021 年 11 月出道的音樂人。她在 Youtube 發表 Cover 曲；在 twitcasting 平台唱歌直播；在 twitter 分享生活點滴；在 Instagram 分享... 她的狗。  
@@ -50,7 +50,7 @@ IROA 擁有另一個 VTuber 身份，[久遠たま](https://www.youtube.com/c/Qu
 
 🧸 残響散歌 / IROA (Cover)
 
-{{ youtube(id="4DIzrQhcMu4") }}
+{{<youtube id="4DIzrQhcMu4" />}}
 
 ---
 
@@ -61,7 +61,7 @@ IROA 擁有另一個 VTuber 身份，[久遠たま](https://www.youtube.com/c/Qu
 * 2021/10/31  
   在久遠たま的頻道首次公開資訊，宣佈隔日活動開始  
   <https://youtu.be/xxGLsTOkxOE?t=4887>
-  {{ youtube(id="xxGLsTOkxOE?start=4887") }}
+  {{<youtube id="xxGLsTOkxOE?start=4887" />}}
 * 2021/10/31  
   在推特不小心公開生日年，還被薬袋アルマ截圖  
   <https://twitter.com/MinaiAlma/status/1454808711612878851>  
@@ -70,7 +70,7 @@ IROA 擁有另一個 VTuber 身份，[久遠たま](https://www.youtube.com/c/Qu
 * 2021/11/1  
   在 Youtube 發佈第一支 Cover 影片  
   <https://youtu.be/NIS1CFTQ5W0>
-  {{ youtube(id="NIS1CFTQ5W0") }}
+  {{<youtube id="NIS1CFTQ5W0" />}}
 * 2021/11/5  
   在 TwitCasting 進行初配信直播 (原影片已轉私人)  
   ~~<https://twitcasting.tv/iroa_kuma/movie/708454726>~~  
@@ -114,7 +114,7 @@ IROA 擁有另一個 VTuber 身份，[久遠たま](https://www.youtube.com/c/Qu
 | 粉絲繪圖    | #IROA\_rt |
 | 直播      | #IROALIVE |
 
-### 粉絲社群 {#fan_server}
+### 粉絲社群 {% raw %}{#fan_server}{% endraw %}
 
 IROA 🧸 非公式 (中文) - Discord 伺服器  
 [![](join.png)](https://discord.gg/apSnwDeeC9)

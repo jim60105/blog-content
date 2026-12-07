@@ -31,7 +31,7 @@ POSE 解鎖性別限制，男女都可讀取
 ### Koikatu
 
 * **BepInEx v5.1** (不支援 v5.0.X)
-* <font size="6">{{cr(body="コイカツ！ ダークネス (Koikatu! Darkness)")}}</font>  
+* <font size="6">{% <cr> %}コイカツ！ ダークネス (Koikatu! Darkness){% </cr> %}</font>  
   這不相容於 Steam Koikatsu Party、也不相容於無 Darkness 的遊戲環境
 
 ### Koikatsu Sunshine

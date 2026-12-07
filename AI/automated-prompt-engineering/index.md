@@ -79,7 +79,7 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 
 此助手使用以下三個快捷指令操作：
 
-{{ image(url="shortcuts.png", alt="shortcuts") }}
+{{<image url="shortcuts.png" alt="shortcuts" />}}
 
 1. New run 新任務：用於開始一個新的提示詞優化任務。當你想要啟動一個新的優化過程時使用它。
 2. Continue task 繼續任務：允許你在之前執行的結果基礎上繼續疊代。由於 Coze Workflow 有單次執行 node 數量上限，我設計了在此輸入 Run ID 接續執行前面的任務。
@@ -91,7 +91,7 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 
 使用「**New run**」快捷指令來開始一個新的優化過程。在這一步，你需要：
 
-{{ image(url="new_run.png", alt="new run") }}
+{{<image url="new_run.png" alt="new run" />}}
 
 * 明確定義你的目標 goal
 * 提供一個初始提示詞 prompt (或選擇讓系統生成)

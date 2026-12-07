@@ -68,27 +68,27 @@ flowchart TD
 
 Cloudflare R2 是 S3 相容的物件儲存服務。R2 的儲存桶可以開啟一個公開的 HTTPS 網域，讓每個物件都有自己的唯讀網址。依照[公開儲存桶][public]的文件，開啟這項功能後，任何人都能匿名讀取物件，寫入則仍然需要權限。這很符合我的檔案分享需求。
 
-計價方面，{{ cg(body="R2 的對外傳輸免費") }}。每月的免費額度包含 10 GB-month 的 Standard 儲存空間、100 萬次 Class A 操作與 1,000 萬次 Class B 操作，完整數字見 [R2 定價][r2pricing]。要注意的是，列出資料夾用的 `list()` 屬於 Class A 操作。每開一次分享頁就會列一次資料夾，資料夾很大時還會拆成多次呼叫，所以免費的 100 萬次 Class A 大約等於每月 100 萬次頁面瀏覽。我的流量遠低於這個數字，這套系統可以完全在免費額度內運作。
+計價方面，{% <cg> %}R2 的對外傳輸免費{% </cg> %}。每月的免費額度包含 10 GB-month 的 Standard 儲存空間、100 萬次 Class A 操作與 1,000 萬次 Class B 操作，完整數字見 [R2 定價][r2pricing]。要注意的是，列出資料夾用的 `list()` 屬於 Class A 操作。每開一次分享頁就會列一次資料夾，資料夾很大時還會拆成多次呼叫，所以免費的 100 萬次 Class A 大約等於每月 100 萬次頁面瀏覽。我的流量遠低於這個數字，這套系統可以完全在免費額度內運作。
 
 ## 短網址與公開儲存桶的限制
 
 分享頁的網址長得像 `/s/<token>/`。token 是資料夾路徑經過混淆、再編碼成 Base58 得到的字串。伺服器把 token 解碼回路徑，就知道要列出哪個資料夾。這樣伺服器可以直接從網址算出路徑，我也省下一張 token 與路徑的對照表。
 
-網址看起來像亂數，但這只是簡單的混淆，{{ cr(body="任何人都能把它解回原始路徑") }}。我做混淆是為了網址的觀感。如果把資料夾路徑直接寫在網址上，使用者很容易推測出儲存桶裡還有哪些內容，也可能以為我有意公開整個目錄結構。每個檔案的下載連結仍然看得出它位於哪個資料夾，混淆只讓分享頁的網址看起來比較乾淨。
+網址看起來像亂數，但這只是簡單的混淆，{% <cr> %}任何人都能把它解回原始路徑{% </cr> %}。我做混淆是為了網址的觀感。如果把資料夾路徑直接寫在網址上，使用者很容易推測出儲存桶裡還有哪些內容，也可能以為我有意公開整個目錄結構。每個檔案的下載連結仍然看得出它位於哪個資料夾，混淆只讓分享頁的網址看起來比較乾淨。
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 放進儲存桶的內容也要留意。規則檔只決定這個站點會列出和打包哪些檔案。規則以外的內容，只要有人知道或猜到路徑，還是能從公開網址直接下載，所以敏感資料請放在別的地方。
-{% end %}
+{% </alert> %}
 
 ## 畫面截圖
 
 <figure>
-{{ image(url="preview.png", alt="Simple R2 Share 分享頁，上方顯示資料夾名稱、檔案數量與打包下載按鈕，中間是可展開的檔案樹，下方是渲染後的 README") }}
+{{<image url="preview.png" alt="Simple R2 Share 分享頁，上方顯示資料夾名稱、檔案數量與打包下載按鈕，中間是可展開的檔案樹，下方是渲染後的 README" />}}
 <figcaption>分享頁</figcaption>
 </figure>
 
 <figure>
-{{ image(url="admin-page.png", alt="Simple R2 Share 管理頁，資料夾樹上每個資料夾有繼承、分享、分享含子資料夾與排除四個選項，底部是儲存列") }}
+{{<image url="admin-page.png" alt="Simple R2 Share 管理頁，資料夾樹上每個資料夾有繼承、分享、分享含子資料夾與排除四個選項，底部是儲存列" />}}
 <figcaption>管理頁</figcaption>
 </figure>
 
@@ -112,13 +112,13 @@ Cloudflare R2 是 S3 相容的物件儲存服務。R2 的儲存桶可以開啟�
 
 以這個規模來說，Workers Free 方案就夠用。這個方案的每次請求有 10 ms 的 CPU 時間與 128 MB 記憶體，最多可以對 R2 這類 Cloudflare 服務發出 1,000 次子請求。等待 R2 回應的時間不計入 CPU 時間，所以渲染 100 個檔案以內的資料夾，用掉的 CPU 時間遠低於上限。
 
-資料夾很大時就要留意這 10 ms 的限制。程式設了兩道防護。單一分享資料夾列出的物件超過 10,000 個，或 `list()` 呼叫超過 100 頁時，程式會直接回傳錯誤頁。ZIP 打包下載受這項限制的影響更大。程式用 JavaScript 逐位元組計算 CRC-32，在免費方案下，{{ cr(body="一包 ZIP 大約只能打包幾 MB 的檔案") }}，超過就會在下載途中失敗。這項功能預設關閉，開啟之前請先讀過文末的〈成本與限制〉一節。
+資料夾很大時就要留意這 10 ms 的限制。程式設了兩道防護。單一分享資料夾列出的物件超過 10,000 個，或 `list()` 呼叫超過 100 頁時，程式會直接回傳錯誤頁。ZIP 打包下載受這項限制的影響更大。程式用 JavaScript 逐位元組計算 CRC-32，在免費方案下，{% <cr> %}一包 ZIP 大約只能打包幾 MB 的檔案{% </cr> %}，超過就會在下載途中失敗。這項功能預設關閉，開啟之前請先讀過文末的〈成本與限制〉一節。
 
 ### 建立 R2 儲存桶與公開網域
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 已經有公開儲存桶的話，可以跳過這一節。
-{% end %}
+{% </alert> %}
 
 還沒有的話，可以先用 Wrangler 建立一個。
 
@@ -127,9 +127,9 @@ npx wrangler login
 npx wrangler r2 bucket create <bucket-name>
 ```
 
-接著替儲存桶開啟公開網址，做法有兩種。第一種是使用自訂網域。在控制台的 **R2** 選擇儲存桶並進入 **Settings**，在 **Custom Domains** 按 **Add**，再填入一個由 Cloudflare 代管 DNS 的網域，例如 `files.example.com`。第二種是使用 `r2.dev` 網址。在同一頁的 **Public Development URL** 按 **Enable**，就會得到一個 `https://pub-….r2.dev` 網址。`r2.dev` {{ cr(body="有流量限制") }}，Cloudflare 把它定位為開發用途，要長期對外服務請使用自訂網域。
+接著替儲存桶開啟公開網址，做法有兩種。第一種是使用自訂網域。在控制台的 **R2** 選擇儲存桶並進入 **Settings**，在 **Custom Domains** 按 **Add**，再填入一個由 Cloudflare 代管 DNS 的網域，例如 `files.example.com`。第二種是使用 `r2.dev` 網址。在同一頁的 **Public Development URL** 按 **Enable**，就會得到一個 `https://pub-….r2.dev` 網址。`r2.dev` {% <cr> %}有流量限制{% </cr> %}，Cloudflare 把它定位為開發用途，要長期對外服務請使用自訂網域。
 
-{{ image(url="r2-custom-domain.webp", alt="R2 儲存桶的 Settings 頁，依序標出左側選單的 R2 Object Storage、上方的 Settings 分頁，以及 Custom Domains 區塊的 Add 按鈕") }}
+{{<image url="r2-custom-domain.webp" alt="R2 儲存桶的 Settings 頁，依序標出左側選單的 R2 Object Storage、上方的 Settings 分頁，以及 Custom Domains 區塊的 Add 按鈕" />}}
 
 這個公開網址之後要填進環境變數 `R2_PUBLIC_BASE_URL`，例如 `https://files.example.com`。分享頁上每個檔案的連結，都由這個網址加上物件鍵值（key）組成。程式讀取這個值時，會依照下面的規則檢查格式。
 
@@ -158,20 +158,20 @@ curl https://files.example.com/hello.txt
 1. 把 [Simple R2 Share 的 GitHub 儲存庫](https://github.com/jim60105/simple-r2-share) fork 到自己的 GitHub 帳號。
 2. 在控制台前往 **Workers & Pages** > **Create application** > **From Git repository** > **Continue with GitHub**。
 
-   {{ image(url="pages-create-from-git.webp", alt="Workers & Pages 頁面，依序標出左側選單的 Workers & Pages、Create application 按鈕、From Git repository 選單，以及 Continue with GitHub") }}
+   {{<image url="pages-create-from-git.webp" alt="Workers & Pages 頁面，依序標出左側選單的 Workers & Pages、Create application 按鈕、From Git repository 選單，以及 Continue with GitHub" />}}
 
 3. 在這裡我使用的是 legacy Pages workflow，點上方的小字「Continue to Pages」，再選擇「Import an existing Git repository」。
 
-   {{ image(url="pages-legacy-workflow.webp", alt="選擇 GitHub 儲存庫的頁面，箭頭指向上方「Need to use the legacy Pages workflow? Continue to Pages」的連結") }}
+   {{<image url="pages-legacy-workflow.webp" alt="選擇 GitHub 儲存庫的頁面，箭頭指向上方「Need to use the legacy Pages workflow? Continue to Pages」的連結" />}}
 
-   {{ image(url="pages-import-git-repository.webp", alt="Pages 的 Get started 頁面，箭頭指向 Import an existing Git repository 旁的 Get started 按鈕") }}
+   {{<image url="pages-import-git-repository.webp" alt="Pages 的 Get started 頁面，箭頭指向 Import an existing Git repository 旁的 Get started 按鈕" />}}
 
 4. Framework preset 選 *None*，**Build command** 填 `npm run build`，**Build output directory** 填 `public`。
 5. 儲存並部署。
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 第一次部署完成後，開啟分享頁會看到錯誤頁。這是正常現象，因為專案還沒有綁定儲存桶。完成下一節的設定並重新部署後，分享頁就能正常運作。
-{% end %}
+{% </alert> %}
 
 想跳過 Git 整合的話，也可以在本機建置，再用 Wrangler 直接上傳。
 
@@ -208,13 +208,13 @@ Wrangler 會警告 `wrangler.toml` 缺少 `pages_build_output_dir` 欄位。我�
 
 設定時有幾個地方容易漏掉。**Production 與 Preview 是兩套獨立的設定。** 若開啟了預覽部署，兩邊都要填寫，預覽環境才能正常顯示頁面。**綁定與變數的異動要到下一次部署才會生效**，修改後請到 **Deployments** 重新執行最新一次部署，或推送一個新的 commit。
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 Git 儲存庫裡的 `wrangler.toml` 只供本機開發使用，請讓它維持現狀，別替它補上 `pages_build_output_dir`。
 
 依照 [Configuration · Cloudflare Pages docs][pagescfg] 的說明，加上這個欄位後，設定檔會取代控制台，成為專案設定的來源，檔案裡的佔位數值也會被部署到線上。
 
 [pagescfg]: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
-{% end %}
+{% </alert> %}
 
 重新部署之後，隨意開啟一個 `/s/` 底下的網址，例如 `/s/abc/`，應該會看到「Share not found」的 404 頁。這表示函式已經能讀取儲存桶，只是儲存桶裡還沒有規則檔。若看到的仍然是一般錯誤頁，請回頭檢查綁定名稱和 `R2_PUBLIC_BASE_URL`。
 
@@ -227,7 +227,7 @@ Git 儲存庫裡的 `wrangler.toml` 只供本機開發使用，請讓它維持�
 1. 在 Cloudflare 控制台前往 **Zero Trust** > **Access controls** > **Applications**，按 **Create new application**，再選 **Self-hosted and private**。
 2. 按 **Add public hostname**，替站點使用的每一個主機名稱加入公開主機名稱與路徑，包括自訂網域、`<project>.pages.dev`，以及預覽部署用的 `*.<project>.pages.dev`。每個主機名稱都要加入 `admin`、`admin/*` 與 `api/admin/*` 三條路徑。
 
-   {{ image(url="access-public-hostnames.webp", alt="Access 應用程式的公開主機名稱設定，自訂網域、pages.dev 與萬用字元子網域的 pages.dev 各有 admin、admin/* 與 api/admin/* 三條路徑") }}
+   {{<image url="access-public-hostnames.webp" alt="Access 應用程式的公開主機名稱設定，自訂網域、pages.dev 與萬用字元子網域的 pages.dev 各有 admin、admin/* 與 api/admin/* 三條路徑" />}}
 
 3. 在 **Access policies** 選擇既有的政策，或建立一條新政策。Access 應用程式預設拒絕所有人，所以這裡需要一條 **Allow** 政策，只放行可以編輯規則的人，例如列出自己的電子郵件地址。
 4. 選擇要啟用的身分識別提供者（identity provider）。若只啟用一個，可以打開 **Apply instant authentication**，讓瀏覽器略過 Access 的登入頁，直接導向那個提供者。
@@ -235,9 +235,9 @@ Git 儲存庫裡的 `wrangler.toml` 只供本機開發使用，請讓它維持�
 6. 建立完成後回到 **Applications** 清單，按這個應用程式的 **Edit**，再從 **Additional settings** 複製 **Application Audience (AUD) Tag**。做法見 [Validate JWTs · Cloudflare One docs][audtag]。
 7. 回到 Pages 專案，在 Production 與 Preview 的變數裡設定 `ACCESS_TEAM_DOMAIN` 與 `ACCESS_AUD`，然後重新部署。
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 第二步最容易出錯。如果漏掉 `<project>.pages.dev`，訪客開啟那個網域上的 `/admin/` 時就能略過 Access 登入。由於 API 仍然會回傳 `403`，即使規則檔仍然只有通過驗證的人能修改，但管理頁本身會公開給訪客。
-{% end %}
+{% </alert> %}
 
 值得一提的是，Access 驗證通過的身分只用來判斷這個請求能否使用站點本身的 R2 綁定。管理 API 能寫入的物件也只有規則檔，所以 Access 的身分並不會轉換成 R2 權限。
 
@@ -289,9 +289,9 @@ releases/project-b/**
 npx wrangler r2 object put <bucket-name>/.r2-share-rules --file ./r2-share-rules.txt --remote
 ```
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 同時使用手寫規則和管理頁時要注意，管理頁存檔時會用固定、排序過的格式重寫整份規則檔。`!**/*.tmp` 這類萬用字元規則，以及結尾沒有 `/` 的規則，管理頁的按鈕無法表示。這些規則會列在警告區，並在下次存檔時被移除。
-{% end %}
+{% </alert> %}
 
 ### 產生短網址
 
@@ -362,7 +362,7 @@ npm run share-url -- releases/project-a
 
 先算 R2 的操作次數。開一次分享頁，函式會讀一次規則檔、列一次資料夾、讀一次 README，合計 1 次 Class A 與 2 次 Class B。`list()` 每次最多回傳 1,000 個物件，超過就要多列一頁，每多一頁多 1 次 Class A。使用者點擊檔案連結時，會直接從儲存桶的公開網址下載，每次下載算一次 Class B 讀取。以每月 100 萬次 Class A 的免費額度計算，一般大小的資料夾每月可以承受約 100 萬次頁面瀏覽，平均每天 3 萬多次。
 
-分享頁每次瀏覽都會重新讀取規則檔、重新列出資料夾，中間沒有快取。這樣做的好處是{{ cg(body="上傳檔案或修改規則後立刻生效") }}，代價是{{ cr(body="Class A 次數會隨瀏覽次數一比一成長") }}。若站點的流量接近免費額度，就需要自行在前面加上快取層，目前的程式沒有內建這個選項。
+分享頁每次瀏覽都會重新讀取規則檔、重新列出資料夾，中間沒有快取。這樣做的好處是{% <cg> %}上傳檔案或修改規則後立刻生效{% </cg> %}，代價是{% <cr> %}Class A 次數會隨瀏覽次數一比一成長{% </cr> %}。若站點的流量接近免費額度，就需要自行在前面加上快取層，目前的程式沒有內建這個選項。
 
 Workers 這邊，Pages Functions 的請求計入 Workers Free 每日 10 萬次的請求上限。分享頁、ZIP 下載和管理 API 都會計入，靜態的樣式與字型則不計入。照上面的估算，R2 的 Class A 額度會比這個上限更早用完。
 

@@ -42,19 +42,19 @@ card = "preview.jpg"
    <http://forum.banana-pi.org/t/installing-google-play-services-on-banana-pi-m3-android-l/1114/5>
 
 <figure>
-{{ image(url="2016_03_08_04.01.33.png") }}
+{{<image url="2016_03_08_04.01.33.png" />}}
 <figcaption>GAPPS是我另外安裝的: <http://forum.banana-pi.org/t/installing-google-play-services-on-banana-pi-m3-android-l/1114/7> </figcaption></figure>
 
 <figure>
-{{ image(url="2016_03_08_04.01.50.png") }}
+{{<image url="2016_03_08_04.01.50.png" />}}
 <figcaption>爽度爆表的Octa+5.1.1，只是會當機  </figcaption></figure>
 
 <figure>
-{{ image(url="2016_03_08_04.37.48.png") }}
+{{<image url="2016_03_08_04.37.48.png" />}}
 <figcaption>Youtube可以正常撥放</figcaption></figure>
 
 <figure>
-{{ image(url="IMG_20160308_034016_HDR.jpg") }}
+{{<image url="IMG_20160308_034016_HDR.jpg" />}}
 <figcaption>相機拍不太出來，不過有達到一般平板的水準。只有達到一般平板的水準。</figcaption></figure>
 
 ### [Android LCD\_V2 版](http://forum.banana-pi.org/t/bpi-m3-new-image-android-5-1-vsersion-v2/1141)
@@ -65,7 +65,7 @@ card = "preview.jpg"
 [![](IMG_20160305_152516_HDR.jpg)](IMG%5F20160305%5F152516%5FHDR.jpg)
 
 <figure>
-{{ image(url="IMG_20160305_171857_HDR.jpg") }}
+{{<image url="IMG_20160305_171857_HDR.jpg" />}}
 <figcaption>LCD版可以兩邊同時輸出，不過HDMI的畫面不敢恭維 </figcaption></figure>
 
 [Android HDMI\_V2 版](http://forum.banana-pi.org/t/bpi-m3-new-image-android-5-1-vsersion-v2/1141):
@@ -74,7 +74,7 @@ card = "preview.jpg"
 2. 沒有支援 LCD 螢幕
 
 <figure>
-{{ image(url="IMG_20160308_030601.jpg") }}
+{{<image url="IMG_20160308_030601.jpg" />}}
 <figcaption>左:一般電腦；右:Android HDMI 1080p輸出</figcaption></figure>
 
 [Raspbian Jessie 1.0 HDMI 版](http://forum.banana-pi.org/t/bpi-m3-new-image-raspbian-jessie-debian-8-2015-11-21-mate-for-bpi-m3-20151208/849):
@@ -86,7 +86,7 @@ card = "preview.jpg"
 5. 玩了一會我果斷洗掉了。
 
 <figure>
-{{ image(url="IMG_20160304_184714_HDR.jpg") }}
+{{<image url="IMG_20160304_184714_HDR.jpg" />}}
 <figcaption>記憶卡個人推薦Sandisk Extreme系列</figcaption></figure>
 
 ### [ArchLinuxARM Lite for BPI-M3](http://forum.banana-pi.org/t/bpi-m3-new-image-archlinuxarm-lite-for-bpi-m3-20151209/850)
@@ -98,7 +98,7 @@ card = "preview.jpg"
 5. 後來我重裝了一次，並且沒有裝 x 介面，當成備援 Linux 系統
 
 <figure>
-{{ image(url="IMG_20160305_112401_HDR.jpg") }}
+{{<image url="IMG_20160305_112401_HDR.jpg" />}}
 <figcaption>大LAG祭典(ﾉ>ω<)ﾉ  </figcaption></figure>
 
 [Berryboot and GPU (PowerVR SGX544) included in Ubuntu Mate 15.10](http://forum.banana-pi.org/t/bpi-m3-new-image-berryboot-and-gpu-powervr-sgx544-included-in-ubuntu-mate-15-10/1133)
@@ -109,7 +109,7 @@ card = "preview.jpg"
    (╯‵□′)╯︵┴─┴
 
 <figure>
-{{ image(url="IMG_20160308_022412.jpg") }}
+{{<image url="IMG_20160308_022412.jpg" />}}
 <figcaption>用dd備份的時候，發現加上bs=10M速度可以快6倍左右..  </figcaption></figure>
 
 ## 結論
@@ -117,7 +117,7 @@ card = "preview.jpg"
 目前我留下來的系統有兩個: Android LCD\_V2 版 + ArchLinux (純 console)。Android 拿來普通使用，Arch 做備援 Linux 系統，畢竟 Android 不方便下 command。期待官方繼續更新系統，讓其他 Linux 系統也能吃好吃滿\_(:3 」∠ )\_
 
 <figure>
-{{ image(url="IMG_20160307_132539_HDR.jpg") }}
+{{<image url="IMG_20160307_132539_HDR.jpg" />}}
 <figcaption>用行動電源驅動，拍完照的瞬間就電壓不穩shut-down了..Orz </figcaption></figure>
 
 ## 你會想看

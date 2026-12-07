@@ -17,7 +17,7 @@ licenses = [ "GFDL 1.3" ]
 card = "../preview/demo15.jpg"
 +++
 
-{{ video(url="/Koikatu/preview/demo15.mp4", alt="Studio Body Overwrite Script video", controls=true, loop=true, autoplay=true, muted=true) }}
+{{<video url="/Koikatu/preview/demo15.mp4" alt="Studio Body Overwrite Script video" controls={true} loop={true} autoplay={true} muted={true} />}}
 
 這個不是 Plugin 而是 Script，**請用 [ScriptLoader](https://github.com/denikson/BepInEx.ScriptLoader) 載入執行**
 
@@ -27,9 +27,9 @@ card = "../preview/demo15.jpg"
 * Color 為 Color (r, g, b, a)，請參閱 [UnityDoc](https://docs.unity3d.com/ScriptReference/Color-ctor.html)
 * 不需覆寫的項目請在開頭加上「//」做行註解
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 Studio 中以 <kbd>O</kbd> 鍵觸發
-{% end %}
+{% </alert> %}
 
 <!-- more -->
 

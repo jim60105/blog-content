@@ -14,7 +14,7 @@ licenses = [ "All Rights Reserved" ]
 banner = "preview.jpg"
 poor = true
 +++
-排到 {{cr(body="2022 年")}}出貨的悠遊卡讓你買不下手?
+排到 {% <cr> %}2022 年{% </cr> %}出貨的悠遊卡讓你買不下手?
 
 [![](pchome.png)](pchome.png)
 
@@ -37,7 +37,7 @@ poor = true
 [![](3.jpg)](3.jpg)
 
 把 DS4 拆開  
-{{cr(body="拆開就沒有 Sony 保固囉")}}
+{% <cr> %}拆開就沒有 Sony 保固囉{% </cr> %}
 
 [![](2.jpg)](2.jpg)
 
@@ -56,7 +56,7 @@ poor = true
 
 拿去座捷運囉\~\~
 
-{{ youtube(id="srol3S6qh8w") }}
+{{<youtube id="srol3S6qh8w" />}}
 
 悠遊卡公司接招吧ww
 

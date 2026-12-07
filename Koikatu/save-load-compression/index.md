@@ -17,9 +17,9 @@ licenses = [ "GFDL 1.3" ]
 card = "../preview/demo18.png"
 featured = true
 +++
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 經過壓縮的檔案不能在無此插件的遊戲中讀取
-{% end %}
+{% </alert> %}
 
 * 使用 LZMA 對檔案做壓縮 (壓縮率因實際狀況而異，近似於將檔案以「極致壓縮」壓縮為.7z 之效果)
 * 安裝後預設不開啟儲存壓縮功能，請至 ConfigurationManager 啟用

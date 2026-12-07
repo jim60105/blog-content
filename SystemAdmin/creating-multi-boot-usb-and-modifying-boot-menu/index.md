@@ -110,9 +110,9 @@ USB3.0: 32G、64G
 
 開啟 DiskGenius，USB 磁碟上右鍵，清除所有分區  
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 此 USB 所有文件將會刪除
-{% end %}
+{% </alert> %}
 
 [![](1.png)](1.png)
 

@@ -38,8 +38,8 @@ iscn = "iscn://likecoin-chain/bc90szsMlh6oskq44wAPlhoXk5Ja_s3HilwziYp5irM/1"
 
 ## Chrome 的自動播放規則
 
-- 始終{{ cg(body="允許")}}*靜音影片*的自動播放
-- 在以下條件{{ cg(body="允許")}}自動播放:
+- 始終{% <cg> %}允許{% </cg> %}*靜音影片*的自動播放
+- 在以下條件{% <cg> %}允許{% </cg> %}自動播放:
   - 使用者當前已經與該 domain 進行了**互動、點擊**
   - 在<mark>桌面裝置</mark>上，使用者的 **Media Engagement Index 已經超過閾值**，也代表用戶以前曾在此網站播放多次帶聲音的媒體
   - 在<mark>手機裝置</mark>上，使用者**已將該網站加到他們的手機主畫面上**，或在<mark>桌面裝置</mark>上**安裝為 [PWA](https://developer.mozilla.org/zh-TW/docs/Web/Progressive%5Fweb%5Fapps)**
@@ -63,15 +63,15 @@ iscn = "iscn://likecoin-chain/bc90szsMlh6oskq44wAPlhoXk5Ja_s3HilwziYp5irM/1"
 
 Chrome 使用者可以訪問 `about://media-engagement` 查看自己的 MEI。
 
-## Firefox 的自動播放規則 {#firefox}
+## Firefox 的自動播放規則 {% raw %}{#firefox}{% endraw %}
 
 Firefox 的自動播放預設為「封鎖音訊」，即允許靜音影片的自動播放。此跨站預設值可由使用者自行修改。
 
 | 選項 | 意義 |
 | --- | --- |
-| 封鎖音訊 | {{ cg(body="允許") }}*靜音影片*的自動播放，{{ cr(body="封鎖") }}其它影片的自動播放，直到使用者進行了**互動、點擊** (預設值) |
-| 封鎖影音內容 | 全面{{ cr(body="封鎖") }}所有影片的自動播放，即使它是*靜音影片* |
-| 允許自動播放影音內容 | 全面{{ cg(body="允許") }}自動播放 |
+| 封鎖音訊 | {% <cg> %}允許{% </cg> %}*靜音影片*的自動播放，{% <cr> %}封鎖{% </cr> %}其它影片的自動播放，直到使用者進行了**互動、點擊** (預設值) |
+| 封鎖影音內容 | 全面{% <cr> %}封鎖{% </cr> %}所有影片的自動播放，即使它是*靜音影片* |
+| 允許自動播放影音內容 | 全面{% <cg> %}允許{% </cg> %}自動播放 |
 
 - 使用者可以針對個別網站添加例外
 - 上層可以將自動播放權限傳遞給他們的 iframe
@@ -80,7 +80,7 @@ Firefox 的自動播放預設為「封鎖音訊」，即允許靜音影片的自
 
 兩條路
 
-- {{ cr(body="靜音播放") }}，並顯示按鈕要使用者手動按 unmute。這個「按按鈕」的行為是互動，會允許音頻播放。Facebook, Instagram, Twitter, YouTube 都是這麼做。
+- {% <cr> %}靜音播放{% </cr> %}，並顯示按鈕要使用者手動按 unmute。這個「按按鈕」的行為是互動，會允許音頻播放。Facebook, Instagram, Twitter, YouTube 都是這麼做。
 
   ```html
   <video id="video" muted autoplay>
@@ -93,7 +93,7 @@ Firefox 的自動播放預設為「封鎖音訊」，即允許靜音影片的自
   </script>
   ```
 
-- 對 video 元素 play ()，{{ cr(body="並處理 fallback") }}，請使用者手動點擊。
+- 對 video 元素 play ()，{% <cr> %}並處理 fallback{% </cr> %}，請使用者手動點擊。
 
   ```javascript
   var promise = document.querySelector('video').play();
@@ -138,7 +138,7 @@ Firefox 的自動播放預設為「封鎖音訊」，即允許靜音影片的自
 
 [![](2.png)](2.png)
 
-在 siteDetails 頁往下捲，找到 🔊音訊 ，選擇{{ cg(body="允許") }}
+在 siteDetails 頁往下捲，找到 🔊音訊 ，選擇{% <cg> %}允許{% </cg> %}
 
 [![](3.png)](3.png)
 

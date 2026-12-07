@@ -65,7 +65,7 @@ Sound Buttons 專案算是我的個人練習台，練習的同時我也盡力要
 
 另外 RWD 很好玩，請看看這個
 
-{{ youtube(id="2_Q25beLZZw") }}
+{{<youtube id="2_Q25beLZZw" />}}
 
 ### 人物頁
 
@@ -144,7 +144,7 @@ Sound Buttons 專案算是我的個人練習台，練習的同時我也盡力要
 * Q: 我想請你喝奶茶  
   A: 謝謝，[綠界](https://p.ecpay.com.tw/78C6D)
 
-## 技術介紹 {#technical}
+## 技術介紹 {% raw %}{#technical}{% endraw %}
 
 ### 專案架構
 
@@ -168,7 +168,7 @@ Sound Buttons 專案算是我的個人練習台，練習的同時我也盡力要
 
 首頁結構很簡單，一個 ng-for 就寫完，但 css 很複雜。卡片動畫是魔改自網路範例，同時也學到 RWD 調整。這是我第一次寫 SASS、也是我第一次用 CSS Variables。
 
-{{ youtube(id="2_Q25beLZZw") }}
+{{<youtube id="2_Q25beLZZw" />}}
 
 ##### [人物頁面](https://github.com/jim60105/sound-buttons/tree/master/src/app/container)
 

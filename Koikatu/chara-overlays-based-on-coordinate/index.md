@@ -34,13 +34,13 @@ hot = true
 > 在這 8 個月的缺口內，你在 KSOX v6.0\~v6.0.5 所做的修改或許會出問題  
 > 去檢查下你的老婆變成什麼模樣了吧！
 
-{{ video(url="/Koikatu/preview/demo10-2.mp4", alt="Chara Overlays Based On Coordinate video", controls=true, loop=true, autoplay=true, muted=true) }}
+{{<video url="/Koikatu/preview/demo10-2.mp4" alt="Chara Overlays Based On Coordinate video" controls={true} loop={true} autoplay={true} muted={true} />}}
 
 * 讓所有角色 Overlay (Iris、Face、Body Overlay) 隨著服裝變更，反映在人物存檔和服裝存檔上
 * 此插件在「讀存」跟「切換服裝」時覆蓋 Overlay，依賴 KSOX 運作
 * **Iris Overlay 可選只覆蓋在單眼**，可用此功能做異色瞳
-* {{cg(body="支援資源重用")}}，同樣的貼圖重複使用時只會佔一份空間
-* <b>{{cg(body="產生的存檔可以和「無此插件的遊戲環境」相容")}}</b>，最後 KSOX 儲存的 Overlay 會被載入  
+* {% <cg> %}支援資源重用{% </cg> %}，同樣的貼圖重複使用時只會佔一份空間
+* <b>{% <cg> %}產生的存檔可以和「無此插件的遊戲環境」相容{% </cg> %}</b>，最後 KSOX 儲存的 Overlay 會被載入  
   (存檔時，當前套用的 Overlay 依然會儲存進去，並在無插件環境時被讀取出來)
 <!-- more -->
 ## 注意事項

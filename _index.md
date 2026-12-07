@@ -72,7 +72,7 @@ aliases = [
 # not from any other sections, including sub-sections under that section.
 generate_feeds = false
 +++
-{% crt() %}
+{% <crt> %}
 
 ```
                                                _____________
@@ -89,7 +89,7 @@ generate_feeds = false
                                                              \_/
 ```
 
-{% end %}
+{% </crt> %}
 
 <style type="text/css">
   .crt > pre {

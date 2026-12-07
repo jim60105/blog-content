@@ -124,15 +124,15 @@ OpenAI API 是採用「先儲值，從中扣款」的收費模式。請你先儲
 * Prompt:
 
    ```
-   （將以下提供的文本翻譯成正體中文 zh-tw，只能返回翻譯後的文本，不能進行解釋。）
+{% raw %}   （將以下提供的文本翻譯成正體中文 zh-tw，只能返回翻譯後的文本，不能進行解釋。）
    Source Text: {{text}}
-   Translated Text:
+   Translated Text:{% endraw %}
    ```
 
 * Multiple Prompt:  
 
    ```
-   您將收到一個以 YAML 格式排列的輸入，其中包含帶有 "id" 和 "{{imt_source_field}}" 字段的條目。以下是輸入：
+{% raw %}   您將收到一個以 YAML 格式排列的輸入，其中包含帶有 "id" 和 "{{imt_source_field}}" 字段的條目。以下是輸入：
    
    <yaml>
    {{yaml}}
@@ -151,13 +151,13 @@ OpenAI API 是採用「先儲值，從中扣款」的收費模式。請你先儲
       {{imt_trans_field}}: Translation
    </example>
    
-   請直接返回翻譯後的 YAML，不要包裝 <yaml> 標記或包含任何其他資訊。
+   請直接返回翻譯後的 YAML，不要包裝 <yaml> 標記或包含任何其他資訊。{% endraw %}
    ```
 
 * Subtitle Prompt:
 
    ```
-   你將會把一組以 YAML 格式編排的影片字幕中所有 "{{imt_sub_source_field}}" 欄位翻譯成正體中文 zh-tw。以下是原始的 YAML 格式字幕：
+{% raw %}   你將會把一組以 YAML 格式編排的影片字幕中所有 "{{imt_sub_source_field}}" 欄位翻譯成正體中文 zh-tw。以下是原始的 YAML 格式字幕：
    
    <yaml_subtitles>
    {{yaml}}
@@ -167,7 +167,7 @@ OpenAI API 是採用「先儲值，從中扣款」的收費模式。請你先儲
    
    以相同的 YAML 格式輸出翻譯後的字幕，每個字幕條目獨佔一行。 "id" 欄位應保持不變， "{{imt_sub_source_field}}" 欄位應包含您的正體中文翻譯。
    
-   請直接返回翻譯後的 YAML，不要包裝 <yaml> 標記或包含任何其他資訊。
+   請直接返回翻譯後的 YAML，不要包裝 <yaml> 標記或包含任何其他資訊。{% endraw %}
    ```
 
 > 小技巧

@@ -33,7 +33,7 @@ card = "preview.png"
 
 這篇文章要分享的是我架設 [Misskey](https://misskey-hub.net/tw/) 伺服器的經驗。我選擇了一條跟大多數人不太一樣的路：用 [Fedora CoreOS](https://docs.fedoraproject.org/en-US/fedora-coreos/) 搭配 [Ignition](https://coreos.github.io/ignition/) 設定檔來部署，而不是常見的 Docker Compose 加上 Ubuntu。
 
-為什麼要這麼做？那是因為我想實現一個理想：{{ cg(body="透過設定檔一鍵重建整台伺服器") }}。
+為什麼要這麼做？那是因為我想實現一個理想：{% <cg> %}透過設定檔一鍵重建整台伺服器{% </cg> %}。
 
 <!-- more -->
 
@@ -43,9 +43,9 @@ card = "preview.png"
 
 我很感謝 liker.social 陪伴的這段時光。同時，我也面臨抉擇：**我要搬去哪裡？**
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 與其再找一個伺服器寄居，不如自己開一台吧。弄一個屬於自己的小天地。
-{% end %}
+{% </chat> %}
 
 於是我開始以建置維運的角度研究各種聯邦宇宙的實作。
 
@@ -62,41 +62,41 @@ card = "preview.png"
 
 它有幾個讓我特別喜歡的特點：
 
-**{{ cg(body="介面精美") }}**。Misskey 的 Web 介面設計感很強，支援多欄佈局、佈景主題自訂，暗黑模式當然也沒問題。整體視覺體驗比 Mastodon 更活潑。
+**{% <cg> %}介面精美{% </cg> %}**。Misskey 的 Web 介面設計感很強，支援多欄佈局、佈景主題自訂，暗黑模式當然也沒問題。整體視覺體驗比 Mastodon 更活潑。
 
-**{{ cg(body="功能豐富") }}**。除了基本的發文、轉發、追蹤，Misskey 還有頻道、天線（自訂過濾時間軸）、雲端硬碟（管理上傳檔案）、自訂表情符號、MFM（專屬的標記語言，可以讓文字動起來）等功能。
+**{% <cg> %}功能豐富{% </cg> %}**。除了基本的發文、轉發、追蹤，Misskey 還有頻道、天線（自訂過濾時間軸）、雲端硬碟（管理上傳檔案）、自訂表情符號、MFM（專屬的標記語言，可以讓文字動起來）等功能。
 
-**{{ cg(body="可玩性高") }}**。對於喜歡折騰的人來說，Misskey 有很多可以自訂的地方：角色系統、徽章、小工具、外掛，甚至還有成就系統。這些小設計讓經營伺服器變得有趣。
+**{% <cg> %}可玩性高{% </cg> %}**。對於喜歡折騰的人來說，Misskey 有很多可以自訂的地方：角色系統、徽章、小工具、外掛，甚至還有成就系統。這些小設計讓經營伺服器變得有趣。
 
-**{{ cg(body="技術架構現代") }}**。後端用 Node.js，資料庫用 PostgreSQL，搜尋引擎支援 Meilisearch。官方提供了 [Docker Compose 安裝指南](https://misskey-hub.net/tw/docs/for-admin/install/guides/docker/)，部署起來不會太困難。
+**{% <cg> %}技術架構現代{% </cg> %}**。後端用 Node.js，資料庫用 PostgreSQL，搜尋引擎支援 Meilisearch。官方提供了 [Docker Compose 安裝指南](https://misskey-hub.net/tw/docs/for-admin/install/guides/docker/)，部署起來不會太困難。
 
 在讀過完整文件之後，我確信 Misskey 可以配合我設計的這一套 Infrastructure as Code 流程。得益於聯邦宇宙的可遷移設計，我可以把追隨者從舊家無痛轉移過來。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 所以你的 Misskey 伺服器在哪裡？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 [友.tw](https://xn--ior.tw) ！
 
 沒錯，又是我很喜歡的一字中文網域。這是我的私人伺服器，不開放註冊，但歡迎來追蹤我：<https://友.tw/@Jim>
-{% end %}
+{% </chat> %}
 
 ---
 
 ## 從一個痛點說起
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 用 Docker Compose 部署不是很簡單嗎？官方都有[現成的範例檔案](https://github.com/misskey-dev/misskey/blob/develop/compose_example.yml)，為什麼要搞這麼複雜？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 確實，[照著這份官方文件](https://misskey-hub.net/tw/docs/for-admin/install/guides/docker/) 部署 Misskey 非常直覺。Compose file 已經是很不錯的設定檔管理方式，但我想再更進一步。
-{% end %}
+{% </chat> %}
 
 主機掛了要重建、想在另一台機器測試，才發現就連怎麼設定 OS、設定這些容器、怎麼建置備份還原系統都是一堆手動步驟。
 
-文件可以寫，但{{ cr(body="文件會過時") }}，而且{{ cr(body="人會偷懶 😅") }}。我想要的是一種方式，讓 **設定檔本身就是文件**，而且**整台伺服器就是照著它跑起來的。**
+文件可以寫，但{% <cr> %}文件會過時{% </cr> %}，而且{% <cr> %}人會偷懶 😅{% </cr> %}。我想要的是一種方式，讓 **設定檔本身就是文件**，而且**整台伺服器就是照著它跑起來的。**
 
 這就是「Infrastructure as Code」的核心理念。而 [Fedora CoreOS](https://docs.fedoraproject.org/en-US/fedora-coreos/) 的設計剛好完美契合這個需求。
 
@@ -106,23 +106,23 @@ card = "preview.png"
 
 [Fedora CoreOS](https://docs.fedoraproject.org/en-US/fedora-coreos/) (FCOS) 是 為容器工作負載設計的精簡原子化作業系統。它有幾個特性讓我非常喜歡：
 
-第一，它的 **根檔案系統是唯讀的**。這聽起來很麻煩，但其實是個優點：{{ cg(body="你不能手動 SSH 進去亂改東西，所有變更都必須透過正式的設定流程。") }}這讓系統狀態變得可預測、可重現。
+第一，它的 **根檔案系統是唯讀的**。這聽起來很麻煩，但其實是個優點：{% <cg> %}你不能手動 SSH 進去亂改東西，所有變更都必須透過正式的設定流程。{% </cg> %}這讓系統狀態變得可預測、可重現。
 
-第二，它有 **自動更新機制**。系統會在背景下載安全更新，重新開機後切換到新版本。{{ cg(body="如果更新出問題，還能自動回滾。") }}身為一個不想天天盯著伺服器的人，這功能太棒了。
+第二，它有 **自動更新機制**。系統會在背景下載安全更新，重新開機後切換到新版本。{% <cg> %}如果更新出問題，還能自動回滾。{% </cg> %}身為一個不想天天盯著伺服器的人，這功能太棒了。
 
-第三，它是 **原子化系統**。系統更新是以整個映像檔的方式進行，而不是單一套件。{{ cg(body="你用的系統和其它使用者一致。") }}這讓系統更可靠且不容易出錯。
+第三，它是 **原子化系統**。系統更新是以整個映像檔的方式進行，而不是單一套件。{% <cg> %}你用的系統和其它使用者一致。{% </cg> %}這讓系統更可靠且不容易出錯。
 
 最後也是最關鍵的，它使用 **[Ignition](https://coreos.github.io/ignition/)** 做初始化。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 Ignition 是什麼？跟 cloud-init 有什麼不同？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 [Ignition](https://coreos.github.io/ignition/) 是 FCOS 在 **第一次開機時** 執行的初始化程式。你提供一份 JSON 格式的設定檔，它會幫你完成磁碟分割、建立檔案系統、新增使用者、寫入設定檔、啟用 systemd 服務——所有你能想到的初始化工作。
 
 跟 cloud-init 較大的不同是，Ignition 在非常早期的 initramfs 階段就執行，而且一直包辦到系統啟動完成。Ignition 更偏宣告式。
-{% end %}
+{% </chat> %}
 
 > 既 Fedora Kinoite 之後我又多了一個沒人在用的系統 😂  
 > 附上這張同事傳給我的圖  
@@ -130,7 +130,7 @@ Ignition 是什麼？跟 cloud-init 有什麼不同？
 
 ## Butane：讓設定檔變得人類可讀
 
-Ignition 設定檔是 JSON 格式，機器讀得很快，但{{ cr(body="人類寫起來會抓狂") }}。官方提供了 **Butane** 這個工具，讓我們可以用 YAML 格式寫設定，再轉譯成 JSON。
+Ignition 設定檔是 JSON 格式，機器讀得很快，但{% <cr> %}人類寫起來會抓狂{% </cr> %}。官方提供了 **Butane** 這個工具，讓我們可以用 YAML 格式寫設定，再轉譯成 JSON。
 
 ```bash
 podman run --interactive --rm --security-opt label=disable \
@@ -147,21 +147,21 @@ podman run --interactive --rm --security-opt label=disable \
 
 ## 第一步：選擇主機
 
-<aside><a href="https://www.digitalocean.com/?refcode=ac52b09a7f63&amp;utm_campaign=Referral_Invite&amp;utm_medium=Referral_Program&amp;utm_source=badge">{{ image(url="https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg", alt="DigitalOcean Referral Badge") }}</a></aside>
+<aside><a href="https://www.digitalocean.com/?refcode=ac52b09a7f63&amp;utm_campaign=Referral_Invite&amp;utm_medium=Referral_Program&amp;utm_source=badge">{{<image url="https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg" alt="DigitalOcean Referral Badge" />}}</a></aside>
 
 我選擇 <a href="https://m.do.co/c/ac52b09a7f63" target="_blank"><b><span style="-webkit-text-stroke: 0.05em rgb(0,105,255); color: white;">DigitalOcean</span></b></a> 來託管。它是老牌的雲端主機商，口碑不錯，亞洲區有新加坡機房，對台灣連線速度佳。透過上面的推廣連結註冊你可以拿到 **60 天內 200 美元試用額度**，足夠把各種功能玩透。DigitalOcean 的註冊優惠都是這個價，用我的推廣就當成是對我小額贊助吧！😉
 
-規格方面，我建議選擇 CP 值最高的 **每月 6 美元的方案** (1GB RAM / 1 vCPU)。{{ cr(body="4 美元的方案記憶體只有 512MB，無法執行 Misskey。") }}
+規格方面，我建議選擇 CP 值最高的 **每月 6 美元的方案** (1GB RAM / 1 vCPU)。{% <cr> %}4 美元的方案記憶體只有 512MB，無法執行 Misskey。{% </cr> %}
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 1GB 記憶體夠用嗎？Misskey 加上 PostgreSQL 和 Redis，感覺會很緊繃。
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 確實緊繃。但有個省錢的小技巧：**用 Volume 做 Swap**。
-{% end %}
+{% </chat> %}
 
-DigitalOcean 的 Volume 是每 GB 每月 0.10 美元。我掛一個 8GB 的 Volume 當 Swap，{{ cg(body="每月只要 0.80 美元") }}。相較之下，升級到 2GB RAM 的方案要 {{ cr(body="每月 12 美元") }}，價差超過 10 倍。
+DigitalOcean 的 Volume 是每 GB 每月 0.10 美元。我掛一個 8GB 的 Volume 當 Swap，{% <cg> %}每月只要 0.80 美元{% </cg> %}。相較之下，升級到 2GB RAM 的方案要 {% <cr> %}每月 12 美元{% </cr> %}，價差超過 10 倍。
 
 在 Butane 設定檔中，我讓系統開機時自動把這顆 Volume 格式化成 swap 並掛載：
 
@@ -216,13 +216,13 @@ storage:
       Port 22222
 ```
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 改 SSH Port 不是 security through obscurity 嗎？這真的有用？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 嚴格來說是的。但實務上，把 Port 從 22 改掉之後，log 裡的垃圾訊息會少掉大半。這不能取代真正的安全措施（如金鑰認證、防火牆），但我總是會這麼做。
-{% end %}
+{% </chat> %}
 
 另外，因為 FCOS 預設啟用 SELinux，改了 SSH Port 之後要告訴 SELinux 這是合法的。設定檔裡有一個 systemd service 會處理這件事：
 
@@ -251,17 +251,17 @@ Misskey 需要以下幾個服務一起運作：
 
 傳統做法是用 Docker Compose 把這些服務編排起來。但在 FCOS 上，我選擇用 **Podman Quadlet**。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 Podman 我知道，但 Quadlet 是什麼？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 Quadlet 是 Podman 的一個功能，讓你可以 **用類似 systemd unit 檔案的格式定義容器**。把 `.container` 檔案放在特定目錄下，systemd 就會自動管理容器的啟動、停止、重啟。
-{% end %}
+{% </chat> %}
 
-這帶來幾個好處：{{ cg(body="容器變成 systemd 服務") }}，可以用 `systemctl` 指令管理；{{ cg(body="可以設定服務之間的相依性") }}（比如 Misskey 要等 PostgreSQL 起來才啟動）；{{ cg(body="系統重開機後服務會自動恢復") }}。
+這帶來幾個好處：{% <cg> %}容器變成 systemd 服務{% </cg> %}，可以用 `systemctl` 指令管理；{% <cg> %}可以設定服務之間的相依性{% </cg> %}（比如 Misskey 要等 PostgreSQL 起來才啟動）；{% <cg> %}系統重開機後服務會自動恢復{% </cg> %}。
 
-更重要的是，所有容器都以 {{ cg(body="rootless 模式") }} 執行。它們跑在普通使用者 `core` 的權限下，{{ cg(body="大幅降低被攻破後的風險") }}。
+更重要的是，所有容器都以 {% <cg> %}rootless 模式{% </cg> %} 執行。它們跑在普通使用者 `core` 的權限下，{% <cg> %}大幅降低被攻破後的風險{% </cg> %}。
 
 Quadlet 檔案放在 `/var/home/core/.config/containers/systemd/` 目錄下。以 PostgreSQL 為例：
 
@@ -287,13 +287,13 @@ HealthRetries=20
 
 網站要上 HTTPS，需要 SSL 憑證。我用 [Traefik](https://traefik.io/traefik) 當反向代理，它能自動向 Let's Encrypt 申請憑證。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 等等，Traefik 要監聽 443 port，但你使用的 rootless 容器預設不能綁 1024 以下的 Port？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 好眼力！確實需要處理這個問題。我們也要修改系統設定，允許非特權使用者綁定低 Port：
-{% end %}
+{% </chat> %}
 
 ```yaml
 - path: /etc/sysctl.d/99-unprivileged-ports.conf
@@ -304,7 +304,7 @@ HealthRetries=20
 
 這樣 Traefik 就能以 rootless 模式監聽 443 port 了。
 
-至於 SSL 憑證的申請，我使用 [DNS Challenge](https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/#dnschallenge) 而不是 HTTP Challenge。DNS Challenge 的原理是在你的 DNS 記錄裡加一條 TXT 記錄來證明你擁有這個網域，{{ cg(body="不需要開 Port 80") }}，而且{{ cg(body="支援萬用字元憑證") }}。
+至於 SSL 憑證的申請，我使用 [DNS Challenge](https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/#dnschallenge) 而不是 HTTP Challenge。DNS Challenge 的原理是在你的 DNS 記錄裡加一條 TXT 記錄來證明你擁有這個網域，{% <cg> %}不需要開 Port 80{% </cg> %}，而且{% <cg> %}支援萬用字元憑證{% </cg> %}。
 
 我的網域放在 Cloudflare，Traefik 內建支援 Cloudflare 的 API，設定起來很簡單：
 
@@ -326,7 +326,7 @@ certificatesResolvers:
 
 這是整個設計中我最得意的部分 😤
 
-我用 [Restic](https://restic.net/) 把 PostgreSQL 資料庫備份到 [Cloudflare R2](https://www.cloudflare.com/zh-tw/developer-platform/products/r2/)（S3 相容的物件儲存）。R2 提供 {{ cg(body="每月 10GB 免費空間") }}，小型伺服器綽綽有餘。
+我用 [Restic](https://restic.net/) 把 PostgreSQL 資料庫備份到 [Cloudflare R2](https://www.cloudflare.com/zh-tw/developer-platform/products/r2/)（S3 相容的物件儲存）。R2 提供 {% <cg> %}每月 10GB 免費空間{% </cg> %}，小型伺服器綽綽有餘。
 
 備份腳本的設計按照最佳實踐使用 `pg_dumpall` 串流輸出，並直接 pipe 給 Restic。
 
@@ -340,19 +340,19 @@ podman exec db pg_dumpall -U misskey | \
 
 systemd timer 會每天自動執行，並且套用保留策略，舊的備份會自動清除。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 備份有了，但要怎麼還原？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 這就是精華所在！👀✨
 
-我在設定檔裡寫了一個 `restic-init.service`，它會在 **初次開機時** 檢查 S3 上有沒有既有的備份。如果有，它會 {{ cg(body="自動還原最新的備份") }}。
-{% end %}
+我在設定檔裡寫了一個 `restic-init.service`，它會在 **初次開機時** 檢查 S3 上有沒有既有的備份。如果有，它會 {% <cg> %}自動還原最新的備份{% </cg> %}。
+{% </chat> %}
 
-資料庫還原後還有個問題：{{ cr(body="Meilisearch 的搜尋索引不會自動重建") }}。這代表還原前發布的文章會消失在搜尋結果中。
+資料庫還原後還有個問題：{% <cr> %}Meilisearch 的搜尋索引不會自動重建{% </cr> %}。這代表還原前發布的文章會消失在搜尋結果中。
 
-為了解決這個問題，我寫了 `rebuild-meilisearch-index.sh` 腳本。它會在資料庫還原後、Misskey 啟動前執行一次，{{ cg(body="自動從 PostgreSQL 提取所有文章並重建 Meilisearch 索引") }}。
+為了解決這個問題，我寫了 `rebuild-meilisearch-index.sh` 腳本。它會在資料庫還原後、Misskey 啟動前執行一次，{% <cg> %}自動從 PostgreSQL 提取所有文章並重建 Meilisearch 索引{% </cg> %}。
 
 這代表什麼？代表 **災難復原變成一鍵部署**。
 
@@ -368,7 +368,7 @@ systemd timer 會每天自動執行，並且套用保留策略，舊的備份會
 VM 再也不是寵物，而是牲畜。
 
 <figure>
-{{ image(url="./pets vs cattle.png", alt="Pets vs Cattle", no_hover=true) }}
+{{<image url="./pets vs cattle.png" alt="Pets vs Cattle" no_hover={true} />}}
 <figcaption>Made with Nano Banana Pro by Gemini 3</figcaption>
 </figure>
 
@@ -422,9 +422,9 @@ VM 再也不是寵物，而是牲畜。
 
 老實說，用 Fedora CoreOS 部署 Misskey 的難度比一般方式高了不少。你需要先搞懂 Ignition、Butane、Podman Quadlet 這些工具，還要習慣「不要 SSH 進去手動改東改西」的維護理念。
 
-但如果你跟我一樣{{ ch(body="是個怪咖") }}，受夠了「這台伺服器到底改過什麼」的困擾，想要一份能完整描述系統狀態的設定檔，那這種玩法包你滿意。
+但如果你跟我一樣{% <ch> %}是個怪咖{% </ch> %}，受夠了「這台伺服器到底改過什麼」的困擾，想要一份能完整描述系統狀態的設定檔，那這種玩法包你滿意。
 
-{{ cg(body="一份 YAML 檔案定義整台伺服器") }}。想重建？轉譯、部署、等五分鐘。資料庫自動從雲端還原，SSL 憑證自動申請，服務自動啟動。
+{% <cg> %}一份 YAML 檔案定義整台伺服器{% </cg> %}。想重建？轉譯、部署、等五分鐘。資料庫自動從雲端還原，SSL 憑證自動申請，服務自動啟動。
 
 這就是我追求的 Infrastructure as Code。
 
@@ -443,10 +443,10 @@ VM 再也不是寵物，而是牲畜。
 
 ---
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 為什麼不直接部屬在 AKS/EKS/DOKS?
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="Jim") %}
+{% <chat speaker="Jim"> %}
 沒錢。
-{% end %}
+{% </chat> %}

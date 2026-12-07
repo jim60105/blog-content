@@ -39,7 +39,7 @@ withAI = "使用 GitHub Copilot 搭配 Claude Opus 4.5 寫作"
 
 > The firewall only applies to processes started by the agent via its Bash tool. It does not apply to Model Context Protocol (MCP) servers or processes started in configured Copilot setup steps.[^1]
 
-防火牆**只適用於**透過 Bash 工具啟動的程式。{% cr() %}MCP 伺服器和 Copilot setup steps 中啟動的程式不受防火牆管控{% end %}。這代表即使關閉防火牆，MCP 伺服器仍可能有自己的網路限制。
+防火牆**只適用於**透過 Bash 工具啟動的程式。{% <cr> %}MCP 伺服器和 Copilot setup steps 中啟動的程式不受防火牆管控{% </cr> %}。這代表即使關閉防火牆，MCP 伺服器仍可能有自己的網路限制。
 
 ### Playwright MCP Server 的預設限制
 
@@ -47,7 +47,7 @@ withAI = "使用 GitHub Copilot 搭配 Claude Opus 4.5 寫作"
 
 > By default, the Playwright MCP server is only able to access web resources hosted within Copilot's own environment, accessible on `localhost` or `127.0.0.1`.[^2]
 
-{% cr() %}Playwright MCP Server 預設只能存取本機資源，無法存取外部網路{% end %}。這是獨立於防火牆的安全設計。
+{% <cr> %}Playwright MCP Server 預設只能存取本機資源，無法存取外部網路{% </cr> %}。這是獨立於防火牆的安全設計。
 
 當網頁使用 Google Fonts 或其他 CDN 提供的網頁字型時，Playwright 無法從外部伺服器下載這些字型檔案。結果就是渲染時找不到對應的字形，中文字變成方塊。
 
@@ -70,7 +70,7 @@ withAI = "使用 GitHub Copilot 搭配 Claude Opus 4.5 寫作"
 
 | 字體未載入（方塊字） | 字體成功載入 |
 |:---:|:---:|
-| {{ image(url="failed.png", alt="字體未載入的截圖，中文字顯示為方塊") }} | {{ image(url="successed.png", alt="字體成功載入的截圖，中文字正確顯示") }} |
+| {{<image url="failed.png" alt="字體未載入的截圖，中文字顯示為方塊" />}} | {{<image url="successed.png" alt="字體成功載入的截圖，中文字正確顯示" />}} |
 
 ## 解決方案一：修改 Playwright MCP Server 設定
 
@@ -104,7 +104,7 @@ withAI = "使用 GitHub Copilot 搭配 Claude Opus 4.5 寫作"
 
 ### 安全考量
 
-{% cr() %}開放所有外部存取會降低安全隔離程度{% end %}。若專案有嚴格的安全需求，建議評估方案二。
+{% <cr> %}開放所有外部存取會降低安全隔離程度{% </cr> %}。若專案有嚴格的安全需求，建議評估方案二。
 
 ## 解決方案二：使用 action-install-google-fonts 安裝本地字型
 
@@ -162,7 +162,7 @@ Emoji 顯示需要 `Noto Color Emoji`。另外強烈推薦我愛用的正體中�
 
 ### 方案二適用情境
 
-這個方案{% cg() %}在安全性上較佳{% end %}，因為 Playwright 維持預設的網路限制，僅在 setup steps 階段下載字型。字型安裝在 runner 本地後，{% cg() %}後續的截圖作業不需要網路存取{% end %}。
+這個方案{% <cg> %}在安全性上較佳{% </cg> %}，因為 Playwright 維持預設的網路限制，僅在 setup steps 階段下載字型。字型安裝在 runner 本地後，{% <cg> %}後續的截圖作業不需要網路存取{% </cg> %}。
 
 若專案已知需要的字型種類，這個方案提供更穩定的渲染結果。
 
@@ -170,18 +170,18 @@ Emoji 顯示需要 `Noto Color Emoji`。另外強烈推薦我愛用的正體中�
 
 | 面向 | 方案一：修改 MCP 設定 | 方案二：安裝本地字型 |
 |------|---------------------|---------------------|
-| 安全性 | {% cr() %}較低（開放外部存取）{% end %} | {% cg() %}較高（保持預設限制）{% end %} |
+| 安全性 | {% <cr> %}較低（開放外部存取）{% </cr> %} | {% <cg> %}較高（保持預設限制）{% </cg> %} |
 | 設定複雜度 | 簡單 | 中等 |
 | 網路依賴 | 每次渲染都需要 | 僅安裝時需要 |
 | 適用場景 | 開發測試、需要完整外部存取 | 生產環境、安全優先 |
-| Runner 相容性 | {% cg() %}所有{% end %} | {% cr() %}僅 Ubuntu{% end %} |
-| 彈性 | {% cg() %}高（支援任意外部資源）{% end %} | {% cr() %}中（需預先指定字型）{% end %} |
+| Runner 相容性 | {% <cg> %}所有{% </cg> %} | {% <cr> %}僅 Ubuntu{% </cr> %} |
+| 彈性 | {% <cg> %}高（支援任意外部資源）{% </cg> %} | {% <cr> %}中（需預先指定字型）{% </cr> %} |
 
 ## 實際應用建議
 
 **雖然方案二在安全性上較為嚴謹，我個人更偏好使用方案一，但將 `--allowed-hosts` 參數限定為 Google Fonts 或其他 CDN 的特定網域，而非直接使用萬用字元 `*`。** 這種折衷做法在安全性與便利性之間取得平衡，不需要預先列出所有外部資源，設定流程也相對簡潔。
 
-若專案對安全隔離有極高要求，方案二仍是首選。在正式環境中，{% cg() %}預先安裝已知字型能確保渲染結果的一致性，同時維持 Playwright 的安全限制{% end %}。
+若專案對安全隔離有極高要求，方案二仍是首選。在正式環境中，{% <cg> %}預先安裝已知字型能確保渲染結果的一致性，同時維持 Playwright 的安全限制{% </cg> %}。
 
 ## 技術細節補充
 
@@ -204,7 +204,7 @@ Coding Agent 預設配置了兩個 MCP 伺服器：GitHub MCP Server 提供對 G
 若 setup step 失敗（回傳非零 exit code），Coding Agent 會跳過剩餘的 setup steps，以目前的環境狀態開始工作。
 
 > [!TIP]
-> 值得一提的是，{% cg() %}Copilot setup steps 執行時期不受防火牆設定限制{% end %}。
+> 值得一提的是，{% <cg> %}Copilot setup steps 執行時期不受防火牆設定限制{% </cg> %}。
 
 ## 參考資源
 

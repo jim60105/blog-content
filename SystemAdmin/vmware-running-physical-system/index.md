@@ -24,10 +24,10 @@ licenses = [ "GFDL 1.3" ]
 問我為什麼不用 VirtualBox?  
 自從嘗試 Genymotion 以來，我的 Win7 要用 VirtualBox 總是跳不知名 ERROR....
 
-{% alert (caution=true) %}
+{% <alert caution={true}> %}
 ※此篇只用於紀錄方法，其中原理及除錯本人不解答  
 ※硬碟請妥善備份，任何資料遺失本人概不負責  
-{% end %}
+{% </alert> %}
 
 <!-- more -->
 
@@ -53,9 +53,9 @@ Client: 裝在硬碟中的 Arch
 sudo pacman -Syu --needed
 ```
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 pacman 後面加上 "--needed" 參數可節省很多時間
-{% end %}
+{% </alert> %}
 
 1. 安裝編譯環境:
 
@@ -100,7 +100,7 @@ VM 切到最小，這個虛擬硬碟完全用不到\~
 [![](2015-02-28%2007%2057%2055.png)](2015-02-28%2007%2057%2055.png)
 
 Customize 可以不用調，等會還要再改一次  
-{{cr(body="Finish 以後先別啟動")}}
+{% <cr> %}Finish 以後先別啟動{% </cr> %}
 
 [![](2015-02-28%2008%2000%2047.png)](2015-02-28%2008%2000%2047.png)
 
@@ -134,7 +134,7 @@ Device 從頭 / 從尾開始選，選第二項看詳情
 [![](2015-02-28%2008%2001%2055.png)](2015-02-28%2008%2001%2055.png)
 
 因為外接硬碟通常都在最後，於是我從後面開始試  
-確認是我的 Arch 硬碟無誤後，{{cr(body="按 BACK")}}
+確認是我的 Arch 硬碟無誤後，{% <cr> %}按 BACK{% </cr> %}
 
 [![](2015-02-28%2008%2002%2010.png)](2015-02-28%2008%2002%2010.png)
 
@@ -205,9 +205,9 @@ CPU\&RAM 的部分自己斟酌，給太小裡面會很 LAG，給太大外面會�
       sudo mount -t vmhgfs .host:/ /mnt/vmware  #可寫進fstab開機掛載
       ```
 
-      {% alert(tip=true) %}
+      {% <alert tip={true}> %}
       我是寫了 sh 檔跑這三行
-      {% end %}
+      {% </alert> %}
 
 ## Troubleshooting
 

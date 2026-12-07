@@ -39,7 +39,7 @@ hot = true
   官網: <http://www.illusion.jp/preview/koikatu/download/update.php>  
   使用方法，圖片點擊放大  
   
-  {{ image(url="UNInhXC.jpg") }}
+  {{<image url="UNInhXC.jpg" />}}
 
   下載koikatu\_02plus\_cdp0201hbtks\_all ，有玩VR再多下載koikatu\_03vr\_d0111  
   將來如果有其他更新包，可只下載sub來增加
@@ -282,7 +282,7 @@ hot = true
    <https://discord.gg/Jbg8c8S>
 
 <figure>
-{{ image(url="CharaStudio-2020-07-24-01-21-26-Render.png") }}
+{{<image url="CharaStudio-2020-07-24-01-21-26-Render.png" />}}
 <figcaption>(角色是我家的，但是原始Scene不是我做的)</figcaption>
 </figure>
 

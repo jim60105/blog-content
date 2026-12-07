@@ -45,7 +45,7 @@ hot = true
 
 1. 安裝主程式
 2. 安裝所有免費、付費 DLC (Darkness 要最後安裝)
-3. 安裝{{cr(body="所有")}}必裝外掛
+3. 安裝{% <cr> %}所有{% </cr> %}必裝外掛
 4. 安裝**所需**之其它外掛
 
 官方 DLC 的**模組**基本上都沒有順序問題，設計上是分離檔案；**程式**部份會有覆寫狀況，而 Darkness 是最後一版程式更新，所以請最後裝
@@ -67,7 +67,7 @@ hot = true
 
   > 至於 Steam 上的 Koikatsu Party....  
   > 由於它的主程式和 Koikatu 不相同，我會要你把它丟進垃圾桶  
-  > {{cr(body="以下的東西 87% 你都裝不上去，而且存檔還有一堆鳥毛相容問題")}}  
+  > {% <cr> %}以下的東西 87% 你都裝不上去，而且存檔還有一堆鳥毛相容問題{% </cr> %}  
   > 別拿 KKP 的問題來問，問就是丟掉
 
 - 免費 DLC:  
@@ -76,12 +76,12 @@ hot = true
   分流只有 koikatu_02plus_cdp0201hbtks_all ，有玩 VR 要去官網下載 koikatu_03vr_d0531hg
 
   <figure>
-  {{ image(url="UNInhXC.jpg", alt="使用方法") }}
+  {{<image url="UNInhXC.jpg" alt="使用方法" />}}
   <figcaption>使用方法，圖片點擊放大</figcaption>
   </figure>
 
 - 其他官方特典包:  
-  {{ch(body="(補充: 性格追加パック內附的泳裝有包含在免費更新中，並不算是特典)")}}
+  {% <ch> %}(補充: 性格追加パック內附的泳裝有包含在免費更新中，並不算是特典){% </ch> %}
   - コイカツ！ (Koikatu!) 相關特典
     - コイカツ！ オフィシャル予約特典 軍服 (軍服)
     - コイカツ！ オフィシャル早期予約特典 セクシーランジェリー (貓咪內衣)
@@ -107,11 +107,11 @@ hot = true
 > 我們沒什麼理由不從最完整的版本開始開發
 >
 > <figure>
-> {{ image(url="2019-12-08 04 16 45.png", alt="Darkness主程式資訊") }}
+> {{<image url="2019-12-08 04 16 45.png" alt="Darkness主程式資訊" />}}
 > <figcaption>Darkness主程式資訊</figcaption>
 > </figure>
 
-## 必裝外掛介紹 {#necessary_plugins}
+## 必裝外掛介紹 {% raw %}{#necessary_plugins}{% endraw %}
 
 > 特別注意: 如果你從 BepInEx 4.X 要升級上來，請參考這篇  
 > [コイカツ! BepInEx 框架 v4.X→v5.X 升級指南](@/Koikatu/bepinex-upgrade-guide/index.md)
@@ -162,11 +162,11 @@ hot = true
   3. 找到 \[TextFrameworks] 段落，將其下的選項全部改成 False  
      [![image](2019-11-03%2021%2035%2052.png)](2019-11-03%2021%2035%2052.png)
 
-## 其他外掛介紹 {#other_plugins}
+## 其他外掛介紹 {% raw %}{#other_plugins}{% endraw %}
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 以下所有版本號以對應 Darkness 程式為基準，且必須安裝上列必裝外掛
-{% end %}
+{% </alert> %}
 
 > ※標有 ☆ 符號者為推薦外掛，如果想要正常讀別人的存檔，你最好安裝他們  
 > (請善用 Ctrl+F 搜尋 ☆ 符號)
@@ -189,7 +189,7 @@ hot = true
 
 ### BepInEx 5 插件
 
-- [jim60105/KK](@/Koikatu/personal-koikatu-plugin/index.md) {{ch(body="對，這些是我寫 der")}}
+- [jim60105/KK](@/Koikatu/personal-koikatu-plugin/index.md) {% <ch> %}對，這些是我寫 der{% </ch> %}
 
   > 請到 [\[Koikatu\] コイカツ！ ( Koikatu / Koikatsu / 戀愛活動 ) 個人插件介紹匯整](@/Koikatu/personal-koikatu-plugin/index.md)  
   > 閱讀專門介紹頁
@@ -491,7 +491,7 @@ hot = true
 - [KK_HCtrl 0.1.1](https://ux.getuploader.com/56e4%5FxXVv/download/96) 自動 H 插件，解放你的雙手
 - ☆[KK_NodesConstraints 1.2.1](https://www.patreon.com/posts/hs-kk-ai-hs2-1-2-40763065) 允許使用者將原本無法連結的物體連結在一起 ([詳細說明](https://www.patreon.com/posts/26326273))
 - サバカン Sabakan_Plugins: 他的插件發佈在英文 Discord 的 #mod-sharing 和 uppervolta  
-  {{ch(body="窩 4 不桿用")}}
+  {% <ch> %}窩 4 不桿用{% </ch> %}
   - Breastmilk 絶頂時母乳が出るようになる
   - CyuNoVR キスシーンがベロチューに代わるプラグイン
   - DisplayofThumbnails KK_Fix_MakerOptimizations の Width of maker item lists が 8 を想定した UI に変更する
@@ -566,12 +566,12 @@ hot = true
   建議重新安裝在另一乾淨的遊戲環境，然後依照說明書只裝相容插件，免得發生不預期狀況  
   請下載以後打開檔案內的 kPlugManual.html，依照指示安裝使用，那是說明書
 
-## 其他工具 {#other_tools}
+## 其他工具 {% raw %}{#other_tools}{% endraw %}
 
 - ☆[Koikatu KKManager v0.18](https://www.patreon.com/posts/kkmanager-v0-14-41869238) Koikatu 的人物卡和 mod 管理器，支援 sideloader mod 的自動更新
 - [Plugin Data Reader](https://plugindatareader.maki0419.com/)  
   [![](PluginDataReader.png)](PluginDataReader.png)  
-  此工具網站可以檢查角色卡所使用的 plugin 和 mod，[這裡有說明書](@/Koikatu/plugin-data-reader/index.md)。 {{ch(body="這是我寫 der")}}
+  此工具網站可以檢查角色卡所使用的 plugin 和 mod，[這裡有說明書](@/Koikatu/plugin-data-reader/index.md)。 {% <ch> %}這是我寫 der{% </ch> %}
 - [fix registry & start.bat](https://mega.nz/file/JxxSVbrB#ENq3QFi%5FoWUittxqtuZu5ilvDkdRAF5AwV0Xpt2JG%5FY) ([英 Discord 發布](https://discordapp.com/channels/447114928785063977/447115303449657354/506071304726642706)) 註冊表修理 batch。移動遊戲目錄後，務必將它放在目錄下執行一次
 - [Koikatu 100% SaveData](http://www.mediafire.com/file/wqmi262icfp1q1v/Koikatu%5F-%5F100%2525%5FSave.rar/file) 100% 存檔，覆蓋注意
 - [IllusionLaunchers v3.0.0](https://github.com/IllusionMods/IllusionLaunchers/releases/tag/v3.2.0) 佬外做的啟動器，可方便的開啟遊戲資料夾，帶有註冊表修理功能。除此之外沒什麼用，建議用原版那個就夠了。
@@ -584,7 +584,7 @@ hot = true
 
 ## 相關網站
 
-- 官網 {{cr(body="已全數死去")}}
+- 官網 {% <cr> %}已全數死去{% </cr> %}
   - Illusion: <http://www.illusion.jp/>
   - 遊戲本體: <http://www.illusion.jp/preview/koikatu/index.php>
   - 性格追加: <http://www.illusion.jp/preview/koikatuex/index.php>

@@ -95,7 +95,7 @@ Hugo 是 Golang；
 Hexo 是 Node.js；  
 Jekyll 是 Ruby；  
 Gatsby 是 React.js；  
-**Zola 是 {{color(body="Rust", color="orange")}}**。
+**Zola 是 {% <color color="orange"> %}Rust{% </color> %}**。
 
 <figure>
 <div style="min-width: 20vw; width: 250px; margin: 0px auto">
@@ -149,16 +149,16 @@ Zola 的靈活性允許我為不同的分類使用不同的範本。這意味著
 
 我充分利用了 Zola 的 Shortcode 功能，**這是一個允許在 Markdown 中插入自定義 HTML 或其他內容的強大工具**。我寫了幾個專門用於文字上色的 shortcode，極大地簡化了為文章添加顏色標記的過程。這意味著我不再需要在每次想要改變文字顏色時都手動編寫 HTML 標籤。這個看似簡單的功能，實際上能顯著提高我的效率。
 
-{{ color(body="some orange text in bold tag", color="orange", element="b") }}
+{% <color color="orange" element="b"> %}some orange text in bold tag{% </color> %}
 
 ```
-{{/* color(body="some orange text in bold tag", color="orange", element="b") */}}
+{% raw %}{{ color(body="some orange text in bold tag", color="orange", element="b") }}{% endraw %}
 ```
 
-{{ cr(body="some red text") }}
+{% <cr> %}some red text{% </cr> %}
 
 ```
-{{/* cr(body="some red text") */}}
+{% raw %}{{ cr(body="some red text") }}{% endraw %}
 ```
 
 ### ISCN 識別碼以及 Writing NFT Widget
@@ -181,7 +181,7 @@ Zola 的靈活性允許我為不同的分類使用不同的範本。這意味著
 
 ### View Counter
 
-> <div> {{ image(url="https://view-counter.jim60105.workers.dev/?style=classic&labelColor=141414&color=555&scale=1#badge", alt="View counter badge", no_hover=true, pixels=true, badge=true) }} </div>
+> <div> {{<image url="https://view-counter.jim60105.workers.dev/?style=classic&labelColor=141414&color=555&scale=1#badge" alt="View counter badge" no_hover={true} pixels={true} badge={true} />}} </div>
 >
 > ---
 > [\[個人專案\] 網頁計數器徽章 View Counter Badge —— 瀏覧數別再送人啦！以 Cloudflare Workers D1 實作適合純前端網頁的計數器](@/SideProject/view-counter-badge-cloudflare-workers-d1/index.md)

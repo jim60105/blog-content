@@ -26,7 +26,7 @@ hot = true
 > —— [維基百科](https://zh.wikipedia.org/zh-tw/Nextcloud)
 
 <aside>
-{{ image(url="Nextcloud.png", alt="Nextcloud logo") }}
+{{<image url="Nextcloud.png" alt="Nextcloud logo" />}}
 </aside>
 
 我的 blogger 日瀏覧量約 1000 人次，其中 1/4 是來自大陸牆內，因為眾所周知的原因，他們看不到 blogger 上 google 伺服器的圖片 (過牆請見[附註](#Wall))
@@ -114,7 +114,7 @@ Reverse Proxy (nginx Server) (SSL 證書申請、Renew)
 └ Jobber (Cron) (定時備份 Docker volume，備份完送至 rsync server)
 ```
 
-## DNS 設定和 Cache 設定 {#dnsSetting}
+## DNS 設定和 Cache 設定 {% raw %}{#dnsSetting}{% endraw %}
 
 我使用 Cloudflare 做 DNS 和 Cache  
 若用其它 DNS 商請略過 Cache 設定
@@ -267,10 +267,10 @@ nextcloud 網域 DNS Only 用做日常操作，以免 Cache 造成回應錯誤
 
   第一行 `LETSENCRYPT_TEST` 改為 `false`
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 因為 Let's Encrypt 針對網域正式申請有次數限制，<span class="danger">不論成功與否，做太多次就會鎖住</span>  
 發布前一定要測試成功再轉正，並於申請成功後**備份 cert**  
-{% end %}
+{% </alert> %}
 
 * 重新啟動 container
 
@@ -363,9 +363,9 @@ Stderr 會報說下載了 docker image 和加入 SSH-Key, 但只要有輸出 rsy
 
 <span class="spoiler align-right">爆了 (´ﾟдﾟ`)</span>
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 **upload.sh 不能在 host 直接執行**，因為密碼檔是以 docker secrets 的方式處理，此路徑在 host 不存在。
-{% end %}
+{% </alert> %}
 
 我做了簡易的 log，記錄下執行時間和 IP
 
@@ -387,16 +387,16 @@ Stderr 會報說下載了 docker image 和加入 SSH-Key, 但只要有輸出 rsy
 
 若 restore 後不希望自啟動，去掉 && 後那一段
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 restore 邏輯
 
 1. 由 tag 為 nextcloud 和 proxy 的現存 volume 中取得清單
 2. 去 /backup 資料夾找檔案做複原
    故運行前**要先有 volume 存在**，意即必須得先 docker-compose up 一次建立 volume，後做 restore  
    **在建立的過程中不會帶有 backup.sh 需要的 label**，所以要由 docker-compose up 來建立
-{% end %}
+{% </alert> %}
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 renameVolume.sh 的用法如下
 
 ```bash
@@ -409,9 +409,9 @@ rename 邏輯
 2. 將舊 volume 的檔案傳到新的 volume
 3. 砍掉舊的 volume
 
-{% end %}
+{% </alert> %}
 
-## img 圖片縮址 {#img-router}
+## img 圖片縮址 {% raw %}{#img-router}{% endraw %}
 
 ### img 網域的縮址如下
 
@@ -438,11 +438,11 @@ rename 邏輯
 1. 安裝 Nextcloud 應用程式: **Sharing Path**  
    右上角「應用程式→Files 分類」，裝上 Sharing path
 
-   {% alert(caution=true) %}
+   {% <alert caution={true}> %}
    Sharing Path 會開啟「以路徑直鏈訪問公開檔案」功能  
    這雖然方便，但會導致路徑可猜的資安問題  
    故**建議此 Nextcloud 只存放低敏感度資料**
-   {% end %}
+   {% </alert> %}
 
 2. 右上角「設定→個人 - 分享→Sharing Path」，勾上 Enable sharing path
 3. 「設定→管理 - 分享」，勾選以下項目
@@ -474,10 +474,10 @@ docker-compose pull
 docker-compose up -d
 ```
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 一次只能升級一版
 意即如果要從 17 升 19，要 17 升 18；18 再升 19
-{% end %}
+{% </alert> %}
 
 [這裡有所有可用的版號](https://github.com/docker-library/docs/blob/amd64/nextcloud/README.md#supported-tags-and-respective-dockerfile-links)
 
@@ -504,7 +504,7 @@ vim .htaccess
 </IfModule>
 ```
 
-## 附註: 讓 Blogger 過牆 {#Wall}
+## 附註: 讓 Blogger 過牆 {% raw %}{#Wall}{% endraw %}
 
 Blogger 是放在 Google 的伺服器，預設狀態牆內無法瀏覧，但我們能用一些方式讓它過牆
 

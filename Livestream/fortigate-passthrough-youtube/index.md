@@ -23,9 +23,9 @@ card = "preview.jpg"
 
 <!-- more -->
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 這必定會犠牲掉一點安全性，請自行評估是否值得。
-{% end %}
+{% </alert> %}
 
 ## 新增位址物件
 

@@ -35,29 +35,29 @@ licenses = [ "GFDL 1.3" ]
 
 ## 為什麼是內外網隔離架構
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 為什麼不能直接讓開發機連到內網的 Git 伺服器？這樣不是簡單很多嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這個問題的答案涉及不同企業的資安考量。開發機器需要安裝各種開發工具、IDE、套件管理器，甚至可能需要從網路下載第三方函式庫。這些操作讓開發環境相對「不乾淨」，存在潛在的安全風險。
 
 如果讓這些開發機直接連接內網，就等於為潛在的威脅打開了一扇門。一旦開發機被入侵，攻擊者可能透過內網連線進一步滲透其他系統。因此，企業會透過嚴格的隔離來保護內網資產。
 
 這種設計確實增加了開發流程的複雜度，但在企業環境中，「安全」的優先級遠高於「方便」。當然，理想狀況是能切一個獨立的 DMZ 開發網段，讓開發機和內網 Git 伺服器能在受控環境下通訊。但在資源或政策限制下，USB 方案或許是一種現實的折衷選擇。
-{% end %}
+{% </chat> %}
 
 ## 架構設計與資料流向
 
 讓我們先理解整個系統的架構。
 
 <figure>
-{{ image(url="external-network-flow.svg", alt="外網環境：開發機與 USB 同步流程圖", no_hover=true) }}
+{{<image url="external-network-flow.svg" alt="外網環境：開發機與 USB 同步流程圖" no_hover={true} />}}
 <figcaption>外網環境：開發機與 USB 同步流程圖</figcaption>
 </figure>
 
 <figure>
-{{ image(url="internal-network-flow.svg", alt="內網環境：中介機操作 USB 與內網 Git 伺服器同步流程圖", no_hover=true) }}
+{{<image url="internal-network-flow.svg" alt="內網環境：中介機操作 USB 與內網 Git 伺服器同步流程圖" no_hover={true} />}}
 <figcaption>內網環境：中介機操作 USB 與內網 Git 伺服器同步流程圖</figcaption>
 </figure>
 
@@ -75,11 +75,11 @@ licenses = [ "GFDL 1.3" ]
 
 ### 為什麼需要中介機這一層
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 我看過一些 Git Bare Repo 的教學，都是直接從 USB 鏡像推送到遠端儲存庫。為什麼要多加這個中介機？不是讓流程更複雜了嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這是個好問題。確實，技術上可以省略中介機，讓 USB 直接作為推送來源。但在企業環境中，這個中介層的價值在於「人工檢查點」。
 
 當你使用 `git clone --mirror` 建立鏡像儲存庫到 USB 上時，這個儲存庫會包含所有的 refs，包括所有分支和標籤。如果不小心執行了 `git push --mirror` 將 USB 內容鏡像推送，很可能會意外覆蓋或刪除內網儲存庫的分支。在團隊協作環境中，這種錯誤的代價很高。
@@ -94,17 +94,17 @@ licenses = [ "GFDL 1.3" ]
 這個額外的步驟在技術上提供緩衝，在組織流程上則是一道保險。特別是在嚴格的企業環境中，這種「雙重確認」機制能避免許多人為錯誤。
 
 四層架構的核心價值就在於此：不只是物理隔離（外網 ↔ USB ↔ 內網），更在於邏輯上的驗證層級（開發 → 傳輸 → 檢視 → 推送）。
-{% end %}
+{% </chat> %}
 
 ## Git 裸儲存庫的核心概念
 
 在深入實作之前，我們需要先理解「裸儲存庫」的本質。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 我聽過裸儲存庫這個詞，但一直不太清楚它和一般的 Git 儲存庫有什麼差別？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 簡單來說，裸儲存庫就是把一般儲存庫中 `.git` 資料夾的內容，直接作為整個儲存庫的根目錄。它不包含工作目錄，所以你看不到專案的實際檔案，只有 Git 的 Metadata。
 
 舉個例子，當你執行 `git clone https://example.com/repo.git` 時，會建立一個標準儲存庫，結構像這樣：
@@ -129,7 +129,7 @@ my-project.git/
 ```
 
 這就是原本 `.git` 資料夾裡的內容。裸儲存庫不能直接在裡面編輯程式碼或提交變更，但它是理想的「中繼站」，專門用來接收和發送 Git 資料。
-{% end %}
+{% </chat> %}
 
 ### 為什麼在 USB 上使用裸儲存庫
 
@@ -145,11 +145,11 @@ USB 隨身碟使用的快閃記憶體有寫入次數限制。當你在標準儲�
 
 Git 的分散式架構中，裸儲存庫扮演著「中央集散地」的角色。它被設計來接收推送、提供複製來源，而不是直接在其中進行開發。這正好符合我們在 USB 上的使用情境。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 不過要記住，即使使用裸儲存庫能延長壽命，USB 隨身碟仍然是會故障的設備。一定要養成定期同步到內網儲存庫的習慣，不要讓 USB 成為唯一的程式碼備份點。
 
 另外在企業環境中，這個 USB 隨身碟包含完整的專案歷史，遺失可能造成資訊安全問題。一定要妥善保管。
-{% end %}
+{% </chat> %}
 
 ## 完整設定流程
 
@@ -198,18 +198,18 @@ git clone --mirror https://git.internal.company.com/team/project.git
 
 執行後會在 USB 上建立 `project.git` 資料夾。依照慣例，裸儲存庫的資料夾名稱會以 `.git` 結尾，這能清楚表明它是裸儲存庫而非標準儲存庫。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 我看到你用的是 `--mirror` 參數，這和 `--bare` 有什麼不同嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 `--mirror` 可以視為 `--bare` 的加強版。它不僅建立裸儲存庫，還會：
 
 1. 設定遠端儲存庫的 fetch refspec，使其能同步所有 refs（包括 `refs/heads/*`、`refs/tags/*`、`refs/remotes/*`）
 2. 自動設定 `remote.origin.mirror` 為 true
 
 在這個場景中使用 `--mirror` 的好處是，它能確保 USB 上的儲存庫是內網遠端的完整鏡像。雖然在本文的流程中我們不會直接從 USB 推送到內網（而是透過中介層），但保持完整的鏡像狀態能讓同步腳本的邏輯更簡單。
-{% end %}
+{% </chat> %}
 
 #### 1.4 設定雙向遠端連結
 
@@ -291,11 +291,11 @@ git add .
 git commit -m "fix: handle edge case in awesome feature"
 ```
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 在外網環境開發時，我建議養成頻繁提交的習慣。由於無法即時推送到內網備份，本地提交就是你唯一的安全網。使用描述性的提交訊息，未來回顧時會更容易理解。
 
 另外要特別注意：絕對不要在外網環境將程式碼推送到外部的 Git 平台（如 GitHub.com、GitLab.com）。程式碼只能存在於：外網開發機、USB、內網中介機、內網 Git 伺服器這四個地方。
-{% end %}
+{% </chat> %}
 
 #### 2.4 推送變更到 USB
 
@@ -402,11 +402,11 @@ git checkout master
 git merge --ff-only origin/master
 ```
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 為什麼要用 `--ff-only` 參數？直接 `git pull` 不是更簡單嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 `--ff-only` 是一個安全措施。它表示「只有在可以快速前進（fast-forward）的情況下才合併」。如果你的本地 master 有未同步的提交，快速前進就不可能發生，合併會失敗並給出錯誤訊息。
 
 這強迫你意識到「master 分支不同步」這個問題，而不是讓 Git 自動建立合併提交。在團隊協作中，本地 master 應該永遠是內網 master 的鏡像，不應該有獨立的提交。如果 `--ff-only` 失敗，表示有些地方出錯了，你需要手動處理。
@@ -418,7 +418,7 @@ git reset --hard origin/master
 ```
 
 但這要非常小心，因為會永久丟失本地提交。
-{% end %}
+{% </chat> %}
 
 ### 建立功能分支並開發
 
@@ -590,11 +590,11 @@ finally {
 
 4. **錯誤處理**：使用 `try-catch-finally` 結構，即使發生錯誤也能確保返回原始目錄。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 執行這個腳本前要注意：它會將 USB 上的儲存庫狀態強制對齊內網遠端。如果 USB 上有未推送的變更，這些變更會被丟棄。所以執行前一定要確認所有重要的變更都已經推送到內網。
 
 另外，Windows 的 PowerShell 預設會要求腳本檔案以「UTF-8 with BOM」編碼儲存。如果腳本執行時出現編碼錯誤，可以用記事本或 VS Code 重新儲存檔案，確保使用正確的編碼。
-{% end %}
+{% </chat> %}
 
 ### 腳本二：批次同步所有儲存庫（Sync-All-From-Remote.ps1）
 
@@ -739,11 +739,11 @@ Write-Host "所有儲存庫已成功同步！`n" -ForegroundColor Green
 
 4. **依賴檢查**：腳本會檢查 `Sync-From-Remote.ps1` 是否存在於同一目錄，確保能正確呼叫同步功能。
 
-{% chat(speaker="user") %}
+{% <chat speaker="user"> %}
 這兩個腳本都很實用，但我注意到它們都是「從內網同步到 USB」。那從「USB 同步到內網」不需要腳本嗎？
-{% end %}
+{% </chat> %}
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 很好的觀察！確實，我只提供了「下載」方向的自動化腳本，而沒有提供「上傳」方向的。我是故意這麼設計的。
 
 從內網同步到 USB 是一個「安全」的操作。它只是把已經在團隊內網儲存庫中的內容複製到 USB，不會影響任何人的工作。所以我們可以放心地自動化這個過程。
@@ -751,7 +751,7 @@ Write-Host "所有儲存庫已成功同步！`n" -ForegroundColor Green
 但從 USB 同步到內網就不一樣了。這涉及到推送新的變更到團隊共用的儲存庫，應該經過人工檢視。前面提到的「三層架構的中介層價值」就在這裡體現：透過手動的 `git fetch usb`、`git checkout`、`git log`、`git diff` 等指令，你有機會在推送前檢視和驗證變更內容。
 
 自動化應該用在重複性高、風險低的操作上。對於可能影響團隊的關鍵步驟，保持手動才是明智的選擇。請千萬別想著自己寫上傳腳本，這不是留給你的回家作業！😅
-{% end %}
+{% </chat> %}
 
 ## 常見問題與疑難排解
 
@@ -948,8 +948,8 @@ git diff origin/master..feature/my-branch
 
 但這套方法也有其限制。它要求開發者保持紀律，定期同步，妥善管理 USB 隨身碟。它不適合需要即時協作的場景，也無法完全取代正常的網路環境。它更像是在嚴格資安政策限制下的「最佳變通方案」。
 
-{% chat(speaker="jim") %}
+{% <chat speaker="jim"> %}
 這套流程看起來複雜，但用過幾次就會成為自然的習慣。最重要的是理解每個步驟背後的「為什麼」，而不是機械式地執行指令。當你真正理解了四層架構的價值，就能在遇到問題時做出正確的判斷。
 
 如果你在實作過程中遇到任何問題，或是有更好的做法想分享，歡迎在下方留言討論。😀
-{% end %}
+{% </chat> %}

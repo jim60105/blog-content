@@ -135,23 +135,23 @@ WF4000 有個特點就是可以透過 WIFI 跟手機連線
 
 有防水盒日間
 
-{{ youtube(id="scd34qfZjF0") }}
+{{<youtube id="scd34qfZjF0" />}}
 
 無防水盒日間
 
-{{ youtube(id="79_DIwpOPFY") }}
+{{<youtube id="79_DIwpOPFY" />}}
 
 有防水盒夜間
 
-{{ youtube(id="5EoN8XuDX_0") }}
+{{<youtube id="5EoN8XuDX_0" />}}
 
 陰影與背光大太陽下切換 (無防水盒)
 
-{{ youtube(id="tm1IT8490WA") }}
+{{<youtube id="tm1IT8490WA" />}}
 
 超大太陽 (有防水盒)
 
-{{ youtube(id="l4So8n8GsXo") }}
+{{<youtube id="l4So8n8GsXo" />}}
 
 裝在右後照鏡上抖動嚴重，裝車體這個無法避免 Orz
 

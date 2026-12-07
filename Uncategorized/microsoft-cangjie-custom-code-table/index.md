@@ -57,21 +57,21 @@ iscn = "iscn://likecoin-chain/f7u28sHqkwKf3SxY-5Nszts-TFy2dtUjrRqr0hreryA/1"
 
 接下來要使用 [MicrosoftCangjieTool](https://github.com/Arthurmcarthur/MicrosoftCangjieTool/releases/latest) 將準備好的碼表轉換為微軟輸入法可以使用的 lex 格式。
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 若你也面臨資安考量，建議在另一台個人電腦上完成這個步驟，再將產出的 lex 檔案傳到公務電腦使用。轉換後的 lex 檔案只包含碼表資料，可以放心使用。有興趣的讀者請查看[開源程式碼](https://github.com/Arthurmcarthur/MicrosoftCangjieTool/blob/fb4efdc0ac5e01a03c09ba285f780fc2188e565f/src/MSCJTable.cpp#L202)了解轉換過程。
-{% end %}
+{% </alert> %}
 
 ### 下載並使用轉換工具
 
 <figure>
-{{ image(url="MSCJTool.png", alt="MSCJTool zip file", no_hover=true) }}
+{{<image url="MSCJTool.png" alt="MSCJTool zip file" no_hover={true} />}}
 <figcaption>下載 MSCJTool 工具</figcaption>
 </figure>
 
 下載最新版本的工具並解壓縮後，你會看到 `MSCJTool.exe` 執行檔。
 
 <figure>
-{{ image(url="MSCJTool2.png", alt="MSCJTool.exe", no_hover=true, transparent=true) }}
+{{<image url="MSCJTool2.png" alt="MSCJTool.exe" no_hover={true} transparent={true} />}}
 <figcaption>MSCJTool 轉換介面</figcaption>
 </figure>
 
@@ -92,9 +92,9 @@ iscn = "iscn://likecoin-chain/f7u28sHqkwKf3SxY-5Nszts-TFy2dtUjrRqr0hreryA/1"
 
 ### 檔案替換操作
 
-{% alert(important=true) %}
-請特別注意檔名的差異：轉換工具產生的檔名是 ChtC{{ cr(body="h") }}angjie，但系統中的檔名是 ChtCangjie。ChtC{{ cr(body="h") }}angjie 是舊系統使用的名稱。
-{% end %}
+{% <alert important={true}> %}
+請特別注意檔名的差異：轉換工具產生的檔名是 ChtC{% <cr> %}h{% </cr> %}angjie，但系統中的檔名是 ChtCangjie。ChtC{% <cr> %}h{% </cr> %}angjie 是舊系統使用的名稱。
+{% </alert> %}
 
 **針對 Windows 10 2004 之後和 Windows 11 使用者：**
 
@@ -111,7 +111,7 @@ iscn = "iscn://likecoin-chain/f7u28sHqkwKf3SxY-5Nszts-TFy2dtUjrRqr0hreryA/1"
 ### 調整輸入法設定
 
 <figure>
-{{ image(url="mssetting.png", alt="Microsoft Settings", no_hover=true, transparent=true) }}
+{{<image url="mssetting.png" alt="Microsoft Settings" no_hover={true} transparent={true} />}}
 <figcaption>Microsoft Settings</figcaption>
 </figure>
 
@@ -122,9 +122,9 @@ iscn = "iscn://likecoin-chain/f7u28sHqkwKf3SxY-5Nszts-TFy2dtUjrRqr0hreryA/1"
    - 「包括中日韓統一表意文字擴展區 A」：可輸入基本區和擴展 A 區字符
    - 「包括中日韓統一表意文字擴展區 A 和 B」：可輸入基本區和擴展 A-G 區字符
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 由於替換的是 Ext 格式的 lex 檔案，上述設定調整是必要的。如果維持預設設定，將會無法正常出字。
-{% end %}
+{% </alert> %}
 
 ## 現成的社群碼表資源
 

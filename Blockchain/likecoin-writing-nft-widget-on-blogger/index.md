@@ -141,7 +141,7 @@ archive = "由於 [「化讚為賞」功能退役，無新機制取代](https://
           src="https://button.like.co/in/embed/iscn/button?iscn_id=iscn://likecoin-chain/iQ5NQdeCLXQ66evbflzBGgc908rbt0xlfH15cQLdlSQ/1"></iframe>
 </div>
 
-## 通用程式碼 {#general-code}
+## 通用程式碼 {% raw %}{#general-code}{% endraw %}
 
 以下提供 html encode 前的程式碼，可以在其它的寫作平台使用
 

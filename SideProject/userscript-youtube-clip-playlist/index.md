@@ -115,7 +115,7 @@ licenses = [ "GFDL 1.3" ]
 * 支援以鍵盤的媒體按鍵(Media Keys)操作「**下一首**」
 * 遮蔽「影片已暫停，要繼續觀賞嗎？」功能
 
-## 啟動連結 {#url-start}
+## 啟動連結 {% raw %}{#url-start}{% endraw %}
 
 [![](bookmark.png)](bookmark.png)
 
@@ -145,7 +145,7 @@ licenses = [ "GFDL 1.3" ]
 | 牧野白 全歌單循序      | <https://www.youtube.com/?startplaylist&playlistinclude=MakinoShiro>                             |
 | 牧野白 全歌單隨機      | <https://www.youtube.com/?startplaylist&playlistinclude=MakinoShiro&shuffle=1>                   |
 
-## TamperMonkey UI選單 {#ui-start}
+## TamperMonkey UI選單 {% raw %}{#ui-start}{% endraw %}
 
 ### 啟動UI
 

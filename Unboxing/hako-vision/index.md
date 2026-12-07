@@ -28,7 +28,7 @@ card = "preview.jpg"
 
 [おもちゃんねるん1080p高畫質展示影片](http://youtu.be/eFEqTxYrhHo)
 
-{{ youtube(id="eFEqTxYrhHo") }}
+{{<youtube id="eFEqTxYrhHo" />}}
 
 首先是外觀  
 我是在沒屋頂網購的，兩個含運NT350
@@ -91,10 +91,10 @@ QRCODE掃完會開啟一個網頁
 這是Youtube抓出來的影片網址  
 [Tell Your World / 二次元ドリームフィーバー](http://youtu.be/qodIjk1qa9k)  
   
-{{ youtube(id="qodIjk1qa9k") }}
+{{<youtube id="qodIjk1qa9k" />}}
 
 [ワールドイズマイン / Story Rider](http://youtu.be/DKN39YJcE30)  
-{{ youtube(id="DKN39YJcE30") }}
+{{<youtube id="DKN39YJcE30" />}}
   
 心得
 

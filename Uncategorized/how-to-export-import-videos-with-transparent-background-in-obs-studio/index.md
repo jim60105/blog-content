@@ -17,7 +17,7 @@ hot = true
   id = "agzcv0wwx37i00vu"
 +++
 <figure>
-{{ video(url="transparent_vp9.webm", alt="A video without background", controls=true, loop=true, muted=true, autoplay=true) }}
+{{<video url="transparent_vp9.webm" alt="A video without background" controls={true} loop={true} muted={true} autoplay={true} />}}
 <figcaption> 一個使用 OBS 錄製的無背景的影片，<a href="transparent_vp9.webm" target="_blank">右鍵下載回去試試?</a> </figcaption>
 </figure>
 
@@ -25,7 +25,7 @@ hot = true
 
 在直播圈中，創新的視覺效果總是能為觀眾帶來驚喜。前幾天在 Discord 的一位朋友說想要「在直播中播放一個去背的字幕影片」，這個問題勾起了我的好奇心。
 
-他的需求是**唱歌直播時，在畫面前方同步播放去背的歌詞字幕動畫**，他抱怨說{{cr(body="「OBS Studio 的綠幕功能去背效果不好」。")}}
+他的需求是**唱歌直播時，在畫面前方同步播放去背的歌詞字幕動畫**，他抱怨說{% <cr> %}「OBS Studio 的綠幕功能去背效果不好」。{% </cr> %}
 
 我過往沒有試過使用去背影片，對這個技術的現狀也不了解，於是我決定來試試如何在 OBS Studio 中實現這個功能。由於我手邊沒有去背影片素材，我的目標就變成了：**「在 OBS 中錄製無背景的影片，並且能夠順利地在 OBS 中匯入播放。」**
 
@@ -49,7 +49,7 @@ hot = true
 
 ### Alpha 通道
 
-Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{color(body="綠 (G)", color="green", halo="true")}}、{{color(body="藍 (B)", color="blue", halo="true")}} 之外的第四個顏色通道。它專門用來定義影像中每個像素的透明度。想像一下，如果 RGB 決定了一個像素的顏色，那麼 Alpha 就決定了你能透過這個像素看到多少背後的內容。
+Alpha 通道是除了{% <color color="red" halo={true}> %}紅 (R){% </color> %}、{% <color color="green" halo={true}> %}綠 (G){% </color> %}、{% <color color="blue" halo={true}> %}藍 (B){% </color> %} 之外的第四個顏色通道。它專門用來定義影像中每個像素的透明度。想像一下，如果 RGB 決定了一個像素的顏色，那麼 Alpha 就決定了你能透過這個像素看到多少背後的內容。
 
 概念上來說，
 
@@ -99,26 +99,26 @@ Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{col
 ## OBS Studio 錄製支援 Alpha channel 的影片
 
 <figure>
-{{ youtube(id="xXTWRO8XVlA", autoplay=false) }}
+{{<youtube id="xXTWRO8XVlA" autoplay={false} />}}
 <figcaption> 我拍的操作說明影片 </figcaption>
 </figure>
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 以這個設定錄製出來的影片檔案會非常大，日常使用可能不太合適...
-{% end %}
+{% </alert> %}
 
 要在 OBS Studio 中錄製支援 Alpha channel 的影片，需要進行一些特定的設定。
 
 1. 在 OBS Studio 的右下角找到並點擊設定按鈕。
 
-   {{ image(url="OBS設定.png", alt="OBS設定", transparent=true) }}
+   {{<image url="OBS設定.png" alt="OBS設定" transparent={true} />}}
 
 2. 在設定視窗中，選擇「進階」頁。
    - 色彩格式：BGRA
    - 色彩空間：Rec. 709
    - 色彩範圍：完整
 
-   {{ image(url="進階.png", alt="進階", transparent=true) }}
+   {{<image url="進階.png" alt="進階" transparent={true} />}}
 
 3. 接下來，切換到「輸出」頁。在這裡，你需要：
    - 將輸出模式設定為「進階」
@@ -127,11 +127,11 @@ Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{col
    - 封裝格式選擇 「mov」
    - 影像編碼器選擇 「prores_aw」
 
-   {{ image(url="輸出.png", alt="輸出", transparent=true) }}
+   {{<image url="輸出.png" alt="輸出" transparent={true} />}}
 
 完成這些設定後，你就可以開始錄製了。使用這些設定錄製出來的影片將會包含 Alpha channel，實現透明背景的效果。
 
-值得注意的是，{{cr(body="這個設定下錄製的影片檔案大小會相當大。")}}對於日常使用，可能需要權衡檔案大小和無背景需求之間的平衡。
+值得注意的是，{% <cr> %}這個設定下錄製的影片檔案大小會相當大。{% </cr> %}對於日常使用，可能需要權衡檔案大小和無背景需求之間的平衡。
 
 ## OBS Studio 匯入 Alpha channel 影片
 
@@ -143,7 +143,7 @@ Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{col
 
 <span class="spoiler" style="font-size: xx-large;">
 那就是普普通通的匯入影片來源就行了，完全不用做什麼設定。
-{{ image(url="三小.jpg", alt="三小", no_hover=true) }}
+{{<image url="三小.jpg" alt="三小" no_hover={true} />}}
 </span>
 
 沒錯，就是這麼簡單。你沒看錯，我也沒寫錯。那些複雜的設定? 那些特殊的步驟? 在匯入時統統不需要。OBS Studio 聰明得很，它會自動識別並正確處理帶有 Alpha Channel 的影片。
@@ -156,7 +156,7 @@ Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{col
 前面說了這有 Alpha channel 的影片檔案會非常大對吧，那我是怎麼把它放到部落格網頁上的呢?
 
 <figure>
-{{ video(url="transparent_vp9.webm", alt="A video without background", controls=true, loop=true, muted=true, autoplay=true) }}
+{{<video url="transparent_vp9.webm" alt="A video without background" controls={true} loop={true} muted={true} autoplay={true} />}}
 <figcaption> 剛才那個使用 OBS 錄製的無背景的影片，其實是轉檔完的影片 </figcaption>
 </figure>
 
@@ -166,7 +166,7 @@ Alpha 通道是除了{{color(body="紅 (R)", color="red", halo="true")}}、{{col
 INPUT="in.mov" OUTPUT="out.webm" CRF=45 EFFORT="good" bash -c 'ffmpeg -y -i "$INPUT" -pix_fmt yuva420p -an -c:v libvpx-vp9 -crf "$CRF" -b:v 0 -deadline "$EFFORT" -threads 4 -lag-in-frames 25 -row-mt 1 -pass 1 -f null /dev/null && ffmpeg -y -i "$INPUT" -pix_fmt yuva420p -an -c:v libvpx-vp9 -crf "$CRF" -b:v 0 -deadline "$EFFORT" -threads 4 -lag-in-frames 25 -row-mt 1 -pass 2 "$OUTPUT"'
 ```
 
-這個 ffmpeg 指令會將 `in.mov` 轉檔成 `out.webm`，然後神奇的事情就發生了 —— {{cg(body="113 MB 的影片檔案瞬間縮小到了 635 KB！")}}這簡直就是數位減肥的奇蹟😆
+這個 ffmpeg 指令會將 `in.mov` 轉檔成 `out.webm`，然後神奇的事情就發生了 —— {% <cg> %}113 MB 的影片檔案瞬間縮小到了 635 KB！{% </cg> %}這簡直就是數位減肥的奇蹟😆
 
 這個強大的指令來自[這篇文章](https://jakearchibald.com/2024/video-with-transparency/#encoding-vp9)，這位大神從另一個角度探討了透明背景影片的主題，絕對值得每個前端工程師一讀。
 
@@ -186,7 +186,7 @@ INPUT="in.mov" OUTPUT="out.webm" CRF=45 EFFORT="good" bash -c 'ffmpeg -y -i "$IN
 > ---
 > [影片下載轉檔筆記 (Youtube、Twitch、TwitCasting、Twitter Spaces 音訊空間、fc2 live、ffmpeg、yt-dlp)](@/Livestream/youtube-download-ytdlp-ffmpeg/index.md)
 
-## 後日談 {#afterword}
+## 後日談 {% raw %}{#afterword}{% endraw %}
 
 朋友讀了這篇文章之後把他的字幕搞定了。
 

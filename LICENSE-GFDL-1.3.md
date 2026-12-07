@@ -8,7 +8,7 @@ licenses = [ "GFDL 1.3" ]
 +++
 <aside>
 
-{{ image(url="/GFDL_Logo.svg", alt="GFDL Logo", no_hover=true) }}
+{{<image url="/GFDL_Logo.svg" alt="GFDL Logo" no_hover={true} />}}
 </aside>
 Version 1.3, 3 November 2008
 

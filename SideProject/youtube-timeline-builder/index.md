@@ -15,13 +15,13 @@ banner = "preview.png"
 +++
 這是用來編輯 Youtube 歌枠時間軸用的 Excel 工具  
 原本只能產出給我另一個專案 Youtube Clip Playlist 專用的 json 格式，現在加上了產出 **「Google Sheet」、「Youtube 留言」** 兩種格式  
-我將它公開出來，希望它能提供各位便利{{ch(body="，讓我有更多的曲目可以白嫖")}}
+我將它公開出來，希望它能提供各位便利{% <ch> %}，讓我有更多的曲目可以白嫖{% </ch> %}
 
 <!--more-->
 
 ## 打軸時推薦一起製作歌曲結束時間
 
-這能讓播放清單一類的程式{{cg(body="自動產生曲目")}}  
+這能讓播放清單一類的程式{% <cg> %}自動產生曲目{% </cg> %}  
 包含 Youtube Clip Playlist 和 music.holodex.net  
 它們需要知道曲目的結束時間，以切換至下一首歌
 
@@ -29,7 +29,7 @@ banner = "preview.png"
 
 end 參數用於標記歌曲結束時間  
 它可以用在 Discord 內的預覧播放，這是 Discord 特別做的  
-{{cr(body="它在原生 Youtube 沒有功能")}}
+{% <cr> %}它在原生 Youtube 沒有功能{% </cr> %}
 
 > 請安裝 Chrome 擴充 [Youtube 影片截選播放清單 (Youtube Clip Playlist)](@/SideProject/chrome-extension-youtube-clip-playlist/index.md) 以便在 Youtube 網頁上處理此參數
 

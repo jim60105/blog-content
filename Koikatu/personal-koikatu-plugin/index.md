@@ -18,7 +18,7 @@ hot = true
   [extra.preview]
   description = "(角色是我家的，但是原始Scene不是我做的)"
 +++
-{% alert (tip=true) %}
+{% <alert tip={true}> %}
 以下所有插件皆為 **BepInEx 5** 插件，且以 **Darkness** 為基準程式碼開發
 
 如果遇到安裝問題，請參考這篇  
@@ -28,7 +28,7 @@ hot = true
 **アップデートログ**はこちら  
 Click here for **update logs**  
 [>> コイカツ！ 個人插件更新記錄 <<](@/Koikatu/plugin-update-logs/index.md)
-{% end %}
+{% </alert> %}
 
 <!-- more -->
 

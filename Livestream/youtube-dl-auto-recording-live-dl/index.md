@@ -18,7 +18,7 @@ iscn = "iscn://likecoin-chain/OkHAhjNWyZppmCu3ffbFJpRV2x33dNoiqkBNFyIzmec/1"
 
 ## 前言
 
-本文希望建置起能{{cg(body="永久自動運作")}}的 Youtube 直播備份機  
+本文希望建置起能{% <cg> %}永久自動運作{% </cg> %}的 Youtube 直播備份機  
 本專案包含三個部份:
 
 * youtube-dl-server: 這是一個網頁 UI 界面，可以手動執行下載
@@ -35,9 +35,9 @@ iscn = "iscn://likecoin-chain/OkHAhjNWyZppmCu3ffbFJpRV2x33dNoiqkBNFyIzmec/1"
 ### 本專案核心目標
 
 * 以 docker-compose 技術，將建置 server 的難度維持在... 還可以?
-* 監控指定的頻道，{{cg(body="直播時自動錄製")}}功能
-* {{cg(body="磁碟滿時自動刪除錄播檔")}}
-* {{cg(body="能手動下載指定影片")}}
+* 監控指定的頻道，{% <cg> %}直播時自動錄製{% </cg> %}功能
+* {% <cg> %}磁碟滿時自動刪除錄播檔{% </cg> %}
+* {% <cg> %}能手動下載指定影片{% </cg> %}
 * 定期備份 Youtube 已算完的影片，並上傳封存
 
 ### 本文適合對象
@@ -133,12 +133,12 @@ nginx Server (Reverse Proxy) (SSL 證書申請、Renew)
   目前內建的直播錄影設定的是[久遠たま](https://www.youtube.com/channel/UCBC7vYFNQoGPupe5NxPG4Bw)的頻道  
   
   ```bash
-  cp Monitor/tama.sh Monitor/{{Channel Name}}.sh
-  vim Monitor/{{Channel Name}}.sh
+{% raw %}  cp Monitor/tama.sh Monitor/{{Channel Name}}.sh
+  vim Monitor/{{Channel Name}}.sh{% endraw %}
   ```
 
   內容  
-  `nohup /bin/bash live-dl {{Youtube URL}} &>/youtube-dl/logs/live-dl-{{Channel Name}}.$(date +%d%b%y-%H%M%S).log &`
+  {% raw %}`nohup /bin/bash live-dl {{Youtube URL}} &>/youtube-dl/logs/live-dl-{{Channel Name}}.$(date +%d%b%y-%H%M%S).log &`{% endraw %}
 
 * 給所有 `*.sh` 執行權限
 
@@ -172,13 +172,13 @@ nginx Server (Reverse Proxy) (SSL 證書申請、Renew)
 
 * 將 SSL 申請改為正式申請
 
-  {% alert(note=true) %}
+  {% <alert note={true}> %}
   因為 Let's Encrypt 針對網域正式申請有次數限制  
   不論成功與否，做太多次就會鎖住  
   發布前一定要測試成功再轉正
   
   或者，若你不需要 SSL 就把 `proxy_le`container 停掉  
-  {% end %}
+  {% </alert> %}
 
   ```bash
   vim .env
@@ -207,10 +207,10 @@ nginx Server (Reverse Proxy) (SSL 證書申請、Renew)
 
 ### backup-dl 建置
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 Backup 的封存位置是 Azure Blob Storage，不是每個人都適用  
 相關設定全都是註解狀態，你要用再打開
-{% end %}
+{% </alert> %}
 
 * 在 Azure 開一個 Blob Storage，直到[取得 ConnectionString](https://docs.microsoft.com/zh-tw/azure/storage/common/storage-account-keys-manage?tabs=azure-portal#view-account-access-keys)  
   這有點複雜，且本文的重點不在這裡，請[參照官方文件](https://docs.microsoft.com/zh-tw/azure/storage/common/storage-account-create?toc=%2Fazure%2Fstorage%2Fblobs%2Ftoc.json\&tabs=azure-portal)
@@ -248,10 +248,10 @@ Backup 的封存位置是 Azure Blob Storage，不是每個人都適用
   docker-compose logs -f
   ```
 
-## 附註: 下載會員限定影片 {#member-only}
+## 附註: 下載會員限定影片 {% raw %}{#member-only}{% endraw %}
 
 此專案支援以 youtube-dl 的 cookies file 方式登入，**可以**下載會限影片  
-{{ch(body="(youtube-dl 的帳密登入從 2019 bug 到現在都沒有修好)")}}
+{% <ch> %}(youtube-dl 的帳密登入從 2019 bug 到現在都沒有修好){% </ch> %}
 
 [![](youtube-dl-member.png)](youtube-dl-member.png)
 
@@ -263,13 +263,13 @@ Backup 的封存位置是 Azure Blob Storage，不是每個人都適用
 * 將匯出之 cookie 檔案重命名為 `cookies.txt`
 * 取代專案目錄下的 cookies.txt 檔或用於[後述](#single-run)的 volume bind
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 此 cookies file 包含了你的 Youtube 登入授權  
 任何人只要取得這個檔案，即可由你的身份登入 Youtube  
 請**務必妥善保管，把它當成你的帳號密碼看待**
-{% end %}
+{% </alert> %}
 
-## 附註: 不部屬之單次執行 live-dl {#single-run}
+## 附註: 不部屬之單次執行 live-dl {% raw %}{#single-run}{% endraw %}
 
 若要單次執行而不部屬，可直接 docker run  
 我有 build 了 image 在此: <https://github.com/users/jim60105/packages/container/package/live-dl>
@@ -284,22 +284,22 @@ docker run --rm
 ```
 
 此格式如下  
-將 {{}} 填入你的內容，若不需要登入就不用傳入 cookies file  
+將 {% raw %}{{}}{% endraw %} 填入你的內容，若不需要登入就不用傳入 cookies file  
 cookies file 之相關說明請見[上一節](#member-only)
 
 ```bash
-docker run --rm
+{% raw %}docker run --rm
         -v {{影片儲存資料夾}}:/youtube-dl
         -v {{cookies file，用於登入驗證}}:/usr/src/app/cookies.txt
-        ghcr.io/jim60105/live-dl {{Youtube網址}}
+        ghcr.io/jim60105/live-dl {{Youtube網址}}{% endraw %}
 ```
 
 ## 附註: 錄影完成 Callback
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 本專案提供的 [download\_again.sh](https://github.com/jim60105/docker-live-dl/blob/master/download_again.sh) ，能在下載完成後等待一分鐘，再下載第二次  
 由於串流中錄影容易有漏秒，所以我會在「直播結束後至 Youtube 版權砲前」再下載一次
-{% end %}
+{% </alert> %}
 
 ### callback.sh 傳入之參數
 

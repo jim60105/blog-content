@@ -62,7 +62,7 @@ hot = true
   <https://mega.nz/folder/98YkVTpa#6tzx99sDwQbcTw929uLG1w>  
 
   <figure>
-  {{ image(url="/Koikatu/bep5-plugin-guide/UNInhXC.jpg", alt="使用方法") }}
+  {{<image url="/Koikatu/bep5-plugin-guide/UNInhXC.jpg" alt="使用方法" />}}
   <figcaption>使用方法，圖片點擊放大</figcaption>
   </figure>
 
@@ -128,14 +128,14 @@ hot = true
   這是 jalil49 搬運並修改了 Joan6694 的插件所做出的新版本，它的目標是「翻修」並取代所有遊戲中舊的 MoreAccessories  
   它讓儲存架構變得更直覺，但也弄壞了不少東西，尤其是在和舊版本的兼容上  
   但既然 KKSAPI 依賴於它，你別無選擇  
-  {{ch(body="順便說一句，這違反 Joan 的 License，請避免這麼做")}}
+  {% <ch> %}順便說一句，這違反 Joan 的 License，請避免這麼做{% </ch> %}
 
 ## 其他外掛介紹
 
 > ※標有 ☆ 符號者為推薦外掛，如果想要正常讀別人的存檔，你最好安裝他們  
 > (請善用 Ctrl+F 搜尋 ☆ 符號)
 
-* [jim60105/KK](@/Koikatu/personal-koikatu-plugin/index.md) {{ch(body="對，這些是我寫 der")}}
+* [jim60105/KK](@/Koikatu/personal-koikatu-plugin/index.md) {% <ch> %}對，這些是我寫 der{% </ch> %}
 
   > 請到 [\[Koikatu\] コイカツ！ ( Koikatu / Koikatsu / 戀愛活動 ) 個人插件介紹匯整](@/Koikatu/personal-koikatu-plugin/index.md)  
   > 閱讀專門介紹頁
@@ -302,7 +302,7 @@ hot = true
 * ☆[Expression\_Control\_v0.2.6](https://mega.nz/file/VsgiGDwb#bCCdHHlzuhQcF4kkvbrtfOMJAOTwATS0b91ign-bzbk) 按 L 快速調整角色表情  
   此為來自 upillusion0498 的 KKS 移植版，原作者為 [56e4\_xXVv](https://ux.getuploader.com/56e4%5FxXVv/download/93)
 
-## 其他工具 {#other_tools}
+## 其他工具 {% raw %}{#other_tools}{% endraw %}
 
 * ☆[Koikatu KKManager v0.18](https://www.patreon.com/posts/kkmanager-v0-14-41869238) Koikatu 的人物卡和 mod 管理器，支援 sideloader mod 的自動更新
 * [Plugin Data Reader](https://plugindatareader.maki0419.com/) 此工具網站可以檢查角色卡所使用的 plugin 和 mod
@@ -313,7 +313,7 @@ hot = true
 
 ## 相關網站
 
-* 官網 {{cr(body="已全數死去")}}
+* 官網 {% <cr> %}已全數死去{% </cr> %}
   * Illusion: <http://www.illusion.jp/>
   * コイカツ！サンシャイン: <http://www.illusion.jp/preview/koikatsu%5Fsunshine/index.php>
   * CharaStudio: <http://www.illusion.jp/preview/charastudio/index.php>

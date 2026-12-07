@@ -27,10 +27,10 @@ card = "preview.png"
 
 此篇不會寫詳細步驟，請閱讀各專案的說明以完成設定
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 以下所有服務皆使用 Docker 部署  
 請確保你已經[安裝好 Docker 環境](https://docs.docker.com/get-docker/)再繼續閱讀
-{% end %}
+{% </alert> %}
 
 > 延伸閱讀
 >

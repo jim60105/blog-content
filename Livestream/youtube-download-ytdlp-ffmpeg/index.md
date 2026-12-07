@@ -34,9 +34,9 @@ yt-dlp 分家自 youtube-dl，它涵蓋 youtube-dl 的所有功能，並且有�
 
 ### 安裝依賴項目
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 若使用 yt-dlp 來處理 YouTube 下載，請安裝以下依賴以確保功能運作
-{% end %}
+{% </alert> %}
 
 - [ffmpeg](https://ffmpeg.org): 本文後面也有介紹的轉檔工具
 - [PO Token Provider](https://github.com/jim60105/bgutil-ytdlp-pot-provider-rs):  
@@ -60,7 +60,7 @@ yt-dlp -F [url]
 
 ### 下載指定的影片格式
 
-如果你要下載最高畫質的格式，不要傳入此參數，{{cg(body="預設已是最高畫質！")}}
+如果你要下載最高畫質的格式，不要傳入此參數，{% <cg> %}預設已是最高畫質！{% </cg> %}
 此預設值為 <mark>bestvideo*+bestaudio/best</mark>
 
 <details>
@@ -81,7 +81,7 @@ Youtube 對於影像音訊合一檔案最高只提供到 720p 畫質，再往上
 yt-dlp -f 137+251 [url]
 ```
 
-### 帶入 cookie file 下載，以下載需要登入才能瀏覧的影片 {#cookies}
+### 帶入 cookie file 下載，以下載需要登入才能瀏覧的影片 {% raw %}{#cookies}{% endraw %}
 
 對於 **需要登入** 後才能瀏覧的影片，像是會員限定影片、Facebook 私密社團影片等，yt-dlp 支援傳入 cookies file 過驗證。
 
@@ -91,16 +91,16 @@ yt-dlp -f 137+251 [url]
 - 安裝瀏覧器擴充功能，以匯出 Netscape HTTP Cookie File
   - Chrome: [Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc)
   - Firefox: [cookies.txt](https://addons.mozilla.org/zh-TW/firefox/addon/cookies-txt/)
-- {{cr(body="開啟無痕視窗！")}} 原因見[此 issue](https://github.com/yt-dlp/yt-dlp/issues/8227#issuecomment-1793513579)
+- {% <cr> %}開啟無痕視窗！{% </cr> %} 原因見[此 issue](https://github.com/yt-dlp/yt-dlp/issues/8227#issuecomment-1793513579)
 - 瀏覧至 [Youtube 網頁](https://www.youtube.com/)，登入你的帳號
 - 以擴充功能匯出 <mark>youtube.com</mark> 網域的所有 cookie
 - 將匯出之 cookie 檔案重命名為 `cookies.txt`
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 此 cookies file 包含了你的 Youtube 登入授權  
 任何人只要取得這個檔案，即可以你的身份操作 Youtube  
 請**務必妥善保管，它比帳號密碼更加重要**
-{% end %}
+{% </alert> %}
 </details>
 
 ```bash
@@ -109,17 +109,17 @@ yt-dlp --cookies "cookies.txt" [url]
 
 ### 直接使用瀏覧器中的 cookie，以下載需要登入才能瀏覧的影片
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 此功能自 2024 年故障到現在，詳請見此: <https://github.com/yt-dlp/yt-dlp/issues/10927>
-{% end %}
+{% </alert> %}
 
 <details><summary>說明</summary>
 yt-dlp 也能直接從你的瀏覧器扒出 cookie，以使用相關網站的登入狀態。  
 支援的瀏覧器: brave， chrome， chromium， edge， firefox， opera， safari， vivaldi
 
-{% alert(caution=true) %}
-在使用此指令時{{cr(body="必須關閉你的瀏覧器！")}} [原因](https://github.com/yt-dlp/yt-dlp/issues/7271)
-{% end %}
+{% <alert caution={true}> %}
+在使用此指令時{% <cr> %}必須關閉你的瀏覧器！{% </cr> %} [原因](https://github.com/yt-dlp/yt-dlp/issues/7271)
+{% </alert> %}
 
 ```bash
 yt-dlp --cookies-from-browser chrome [url]
@@ -161,7 +161,7 @@ yt-dlp --external-downloader aria2c --external-downloader-args "-j 16 --retry-wa
 
 ### 下載並封裝為 mp4、mkv 格式
 
-必需{{cr(body="注意編碼是否能封進對應的封裝格式")}}，否則請不要給此參數，yt-dlp 會自動選出合適的
+必需{% <cr> %}注意編碼是否能封進對應的封裝格式{% </cr> %}，否則請不要給此參數，yt-dlp 會自動選出合適的
 
 ```bash
 yt-dlp --merge-output-format mp4 [url]
@@ -170,7 +170,7 @@ yt-dlp --merge-output-format mkv [url]
 
 ### 不下載 dash 檔案
 
-dash 在 Youtube 是直播中提供的格式，{{cr(body="是轉檔前的格式")}}  
+dash 在 Youtube 是直播中提供的格式，{% <cr> %}是轉檔前的格式{% </cr> %}  
 你可以用這個參數以避開它，yt-dlp 會在只有 dash 格式時報錯退出
 
 ```bash
@@ -179,23 +179,23 @@ yt-dlp --youtube-skip-dash-manifest [url]
 
 ### 下載開源格式
 
-這裡的格式是指 Google 自己的 vp8、vp9 格式 webm。{{cg(body="它的壓縮率 (通常) 較 mp4 好")}}，但要等 youtube 轉檔完才有。
+這裡的格式是指 Google 自己的 vp8、vp9 格式 webm。{% <cg> %}它的壓縮率 (通常) 較 mp4 好{% </cg> %}，但要等 youtube 轉檔完才有。
 
 ```bash
 yt-dlp --prefer-free-formats [url]
 ```
 
-### 直播由起始下載 {#live-from-start}
+### 直播由起始下載 {% raw %}{#live-from-start}{% endraw %}
 
 從該直播的起始點下載，而不是從現時點開始下載。無視直播主是否啟用 DVR 功能。(DVR 功能不是安全性功能！)
 
 但不知道 yt-dlp 哪裡沒處理好，約 1/5 的機率它不會合併影片或是殘留碎片檔案。  
 <https://github.com/yt-dlp/yt-dlp/issues/2137>
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 `--live-from-start` 和 `cookies.txt` 同時使用時會出現 403 錯誤：  
 <https://github.com/yt-dlp/yt-dlp/issues/15274>
-{% end %}
+{% </alert> %}
 
 ```bash
 yt-dlp --live-from-start [url]
@@ -214,10 +214,10 @@ yt-dlp --live-from-start [url]
 
 ## 下載: ytarchive
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 ytarchive 已死，作者說的：  
 <https://github.com/Kethsar/ytarchive/issues/272#issuecomment-3761037556>
-{% end %}
+{% </alert> %}
 
 <details><summary>ytarchive 介紹</summary>
 
@@ -263,10 +263,10 @@ ytarchive -w -o "%(upload_date)s %(title)s (%(id)s)" [url] best
 
 ## 下載: Youtube Segment Downloader (Youtube 片段下載器)
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 這是我寫的。  
 此工具自 2025 年 8 月起停止維護，原因是我個人不用 Windows 了。
-{% end %}
+{% </alert> %}
 
 [![Youtube Segment Downloader](YoutubeSegmentDownloader.png)](YoutubeSegmentDownloader.png)
 
@@ -304,9 +304,9 @@ streamlink --twitch-disable-ads [url] "best"
 **這是 twitcasting 專用串流錄影工具**  
 ~~錄 twitcasting 這事我試了能我找到的所有工具，而這是唯一一個能運作的~~ ← 這是 2022 年之前的經驗，現在 yt-dlp 能正常運行
 
-{% alert(note=true) %}
-{{cr(body="這是錄串流專用的")}}，如果是下載既有影片請用 yt-dlp
-{% end %}
+{% <alert note={true}> %}
+{% <cr> %}這是錄串流專用的{% </cr> %}，如果是下載既有影片請用 yt-dlp
+{% </alert> %}
 
 ```bash
 python main.py [url]
@@ -321,9 +321,9 @@ python main.py [url]
 
 **這是 live.fc2.com 專用串流錄影工具**，一般頻道和成人頻道都可使用
 
-{% alert(note=true) %}
-{{cr(body="這是錄串流專用的")}}，如果是下載既有影片請用 yt-dlp
-{% end %}
+{% <alert note={true}> %}
+{% <cr> %}這是錄串流專用的{% </cr> %}，如果是下載既有影片請用 yt-dlp
+{% </alert> %}
 
 安裝
 
@@ -344,7 +344,7 @@ fc2-live-dl [url]
 | GitHub | <https://github.com/HoloArchivists/twspace-dl> |
 
 **這是 twitter space 音訊空間專用下載工具**  
-{{ch(body="我參與了它的 dockerize")}}
+{% <ch> %}我參與了它的 dockerize{% </ch> %}
 
 > **下載完整存檔的方式**
 >
@@ -375,9 +375,9 @@ twspace_dl -U [twitter account url] -u -s
 twspace_dl -U [twitter account url] -f [master url]
 ```
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 由於 Twitter API 變更 2023 年 7 月 1 日後禁止用戶匿名存取 Twitter API 端點，因此必須 `-c cookies.txt` 帶入 cookie。
-{% end %}
+{% </alert> %}
 
 ## 下載: Stream Recorder (Chrome 擴充功能)
 
@@ -389,7 +389,7 @@ twspace_dl -U [twitter account url] -f [master url]
 此工具適合用來下載 yt-dlp 未支援的其它小站點。  
 **它是抓取網頁頁面中的影片流**，當其它工具失效時，此工具值得一試。
 
-## 轉檔: ffmpeg {#ffmpeg}
+## 轉檔: ffmpeg {% raw %}{#ffmpeg}{% endraw %}
 
 | | |
 | --- | --- |
@@ -449,7 +449,7 @@ ffmpeg -i in.mp4 -map 0 -map -0:2 -c copy out.mp4
 > - [How to remove one track from video file using ffmpeg? - Stack Overflow](https://stackoverflow.com/a/38162168)
 > - [ffmpeg Documentation](https://ffmpeg.org/ffmpeg.html#Advanced-options)
 
-### mp4 faststart {#mp4-faststart}
+### mp4 faststart {% raw %}{#mp4-faststart}{% endraw %}
 
 mp4 檔案的 moov atom (內包含了影片的索引) 預設是放在影片的最末尾。這不利於網路串流，無法查找索引，你必需從頭下載檔案才能播放。使用 `-movflags faststart` 參數以把 moov atom 移至片頭以解決這個問題。
 
@@ -462,7 +462,7 @@ mp4 檔案的 moov atom (內包含了影片的索引) 預設是放在影片的�
 ffmpeg -i in.mp4 -c copy -map 0 -movflags +faststart out.mp4
 ```
 
-### mkv cues\_to\_front {#mkv-cues_to_front}
+### mkv cues\_to\_front {% raw %}{#mkv-cues_to_front}{% endraw %}
 
 > [請參考 mkclean](#mkclean)
 
@@ -487,10 +487,10 @@ ffmpeg -i in.mkv -c copy -cues_to_front yes out.mkv
 > - [Seeking - FFmpeg wiki](https://trac.ffmpeg.org/wiki/Seeking#Cuttingsmallsections)
 > - [ffmpeg Documentation](https://ffmpeg.org/ffmpeg.html#toc-Main-options)
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 未重新編碼時，會因為關鍵幀位置導致起始畫面凍結，以及影片長度不準確  
 移除 `-c copy` 參數以進行重編碼
-{% end %}
+{% </alert> %}
 
 注意參數順序造成的差異
 
@@ -533,7 +533,7 @@ ffmpeg -i in.mkv -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -pix_fmt y
 1. concat video filter
 
     如果你的多個資料 (影片、音訊等) 的**參數 (像是寬度、高度) 不一致或是格式和編碼方式不同**，或者你想要對資料做一些過濾處理的話，就可以使用這個方法。  
-    請注意，{{cr(body="這個方法會重新編碼所有的資料。")}}如果不想重新編碼所有的資料，你可以只編碼不符合的那部分資料，讓它們有一致的編碼方式和其他參數。然後使用 concat demuxer 來避免重新編碼所有的資料。  
+    請注意，{% <cr> %}這個方法會重新編碼所有的資料。{% </cr> %}如果不想重新編碼所有的資料，你可以只編碼不符合的那部分資料，讓它們有一致的編碼方式和其他參數。然後使用 concat demuxer 來避免重新編碼所有的資料。  
 
     ```bash
     ffmpeg -i opening.mkv -i episode.mkv -i ending.mkv -filter_complex "[0:v] [0:a] [1:v] [1:a] [2:v] [2:a] concat=n=3:v=1:a=1 [v] [a]" -map "[v]" -map "[a]" output.mkv
@@ -541,7 +541,7 @@ ffmpeg -i in.mkv -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -pix_fmt y
 
 2. concat demuxer
 
-    如果你不想重新編碼資料且你的格式不支援直接串接多個檔案，請使用這個方法。{{cg(body="適用在 MP4 格式。")}}  
+    如果你不想重新編碼資料且你的格式不支援直接串接多個檔案，請使用這個方法。{% <cg> %}適用在 MP4 格式。{% </cg> %}  
 
     ```bash
     (echo file 'first file.mp4' & echo file 'second file.mp4' )>list.txt \
@@ -552,13 +552,13 @@ ffmpeg -i in.mkv -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -pix_fmt y
 
 3. concat protocol
 
-    這個方式只適用在支援直接串接多個檔案的格式，像是 MPEG-1、MPEG-2 PS 和 DV 格式。{{cr(body="不適用 MP4 格式。")}}  
+    這個方式只適用在支援直接串接多個檔案的格式，像是 MPEG-1、MPEG-2 PS 和 DV 格式。{% <cr> %}不適用 MP4 格式。{% </cr> %}  
 
     ```bash
     ffmpeg -i "concat:input1|input2" -codec copy output.mkv
     ```
 
-## 附錄: mkclean {#mkclean}
+## 附錄: mkclean {% raw %}{#mkclean}{% endraw %}
 
 | | |
 | --- | --- |

@@ -13,7 +13,7 @@ card = "banner.png"
 tags = [ "Koikatu", "Koikatsu Sunshine" ]
 licenses = [ "GFDL 1.3" ]
 +++
-{% alert(important=true) %}
+{% <alert important={true}> %}
 此頁只做記錄用，請到此鏈結尋找下載和其它資訊。
 
 このページはロギング専用です。  
@@ -22,15 +22,15 @@ licenses = [ "GFDL 1.3" ]
 This page is only for logging, please go to this link for download and other details.
 
 [>> コイカツ！個人插件介紹匯整 <<](@/Koikatu/personal-koikatu-plugin/index.md)
-{% end %}
+{% </alert> %}
 
 <!-- more -->
 
 ---
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 [GitHub Commit History](https://github.com/jim60105/KK/commits/KKSunshine)
-{% end %}
+{% </alert> %}
 
 ---
 

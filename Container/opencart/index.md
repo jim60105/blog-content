@@ -16,7 +16,7 @@ banner = "preview.jpg"
 ## 前言
 
 <aside>
-{{ image(url="opencart-logo.jpg", alt="Opencart logo") }}
+{{<image url="opencart-logo.jpg" alt="Opencart logo" />}}
 </aside>
 
 [Opencart](https://www.opencart.com/) 是一套開源的購物網站方案，擴充性高、資源豐富。基本框架免錢，好用的收費模組很多，且台灣的支援度高。
@@ -117,7 +117,7 @@ Reverse Proxy (nginx Server) (SSL 證書申請、Renew)
 └ Opencart 後台 (nginx Server)
 ```
 
-## DNS 設定和 Cache 設定 {#dnsSetting}
+## DNS 設定和 Cache 設定 {% raw %}{#dnsSetting}{% endraw %}
 
 我使用 Cloudflare 做 DNS 和 Cache  
 若用其它 DNS 商請略過 Cache 設定
@@ -141,7 +141,7 @@ DNS Record 有三條，一條 A 指向 SERVER\_IP，另倆 CNAME 指向 A Record
      * **Disable Everything**
      * Cache Level: Bypass
 
-## 架設 {#build}
+## 架設 {% raw %}{#build}{% endraw %}
 
 ### Linux 主機和 Docker 安裝
 
@@ -241,10 +241,10 @@ DNS Record 有三條，一條 A 指向 SERVER\_IP，另倆 CNAME 指向 A Record
 
   第一行 `LETSENCRYPT_TEST` 改為 `false`
 
-  {% alert(important=true) %}
+  {% <alert important={true}> %}
   因為 Let's Encrypt 針對網域正式申請有次數限制，**不論成功與否**，做太多次就會鎖住  
   發布前一定要測試成功再轉正，並於申請成功後備份 cert
-  {% end %}
+  {% </alert> %}
   
   重啟 docker compose
   
@@ -261,7 +261,7 @@ DNS Record 有三條，一條 A 指向 SERVER\_IP，另倆 CNAME 指向 A Record
   </figcaption>
   </figure>
 
-  {% alert(caution=true) %}
+  {% <alert caution={true}> %}
   <span class="danger">SSL 更新失敗</span>
 
   Opencart 架設完成後，<span class="danger">請保持此「Use SSL」選項為「否」</span>  
@@ -270,7 +270,7 @@ DNS Record 有三條，一條 A 指向 SERVER\_IP，另倆 CNAME 指向 A Record
 
   [![](SSL.png)](SSL.png)
 
-  {% end %}
+  {% </alert> %}
 
 ## Rsync Server 設定和備份還原
 
@@ -351,10 +351,10 @@ Stderr 會報說下載了 docker image 和加入 SSH-Key, 但只要有輸出 rsy
 
 [![](rsync5.png)](rsync5.png)
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 upload.sh 不能在 host 直接執行，因為密碼檔是以 docker secrets 的方式處理  
 此路徑在 host 不存在
-{% end %}
+{% </alert> %}
 
 我做了簡易的 log，記錄下執行時間和 IP
 
@@ -376,16 +376,16 @@ upload.sh 不能在 host 直接執行，因為密碼檔是以 docker secrets 的
 
   若 restore 後不希望自啟動，去掉 && 和其後那一段
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 restore 邏輯
 
 1. 由 tag 為 opencart 和 proxy 的現存 volume 中取得清單
 2. 去 /backup 資料夾找檔案做複原  
 
 故運行前 **要先有 volume 存在**，意即必須得先 docker-compose up 一次建立 volume，後做 restore  
-{% end %}
+{% </alert> %}
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 renameVolume.sh 的用法如下
 
 ```bash
@@ -399,7 +399,7 @@ rename 邏輯
 3. 砍掉舊的 volume  
 
 **在建立的過程中不會帶有 backup.sh 需要的 label**，所以要由 docker-compose up 來建立
-{% end %}
+{% </alert> %}
 
 ## 附註: 本專案測試版號
 
@@ -532,8 +532,8 @@ code
 
   之後 `exit` 離開即可
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 這裡進入 bash 後再操作 mysql 是資訊安全考量  
 如果無視的話，sql 部份能用這樣的一條處理完  
 <span class="spoiler">docker exec -i docker-opencart-tw_db_1 mysql -p密碼 opencart < /opencart.sql</span>
-{% end %}
+{% </alert> %}

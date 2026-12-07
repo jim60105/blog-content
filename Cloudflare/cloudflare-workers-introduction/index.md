@@ -48,10 +48,10 @@ Cloudflare Workers 將送進來的 request 在 cloudflare 的網絡上做處理
 Cloudflare 會在你註冊後送你一個 subdomain 讓你直接 call，而更常見的用法是把自有 DNS subdomain 接過來做 route matching  
 例如說用做路由、網址轉送；IP base 重導向；撰寫特殊快取規則；做 debug logging；修改 header，或是你也可以直接返回完整的 html
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 本文於 2021 年撰寫時是使用 Service Workers 格式，[現在請一律改用 ES Modules 格式](https://developers.cloudflare.com/workers/learning/migrate-to-module-workers/)  
 下方的範例是舊格式，請到[官方文件](https://developers.cloudflare.com/workers/examples/redirect/)查看新的範例！
-{% end %}
+{% </alert> %}
 
 [官方文件](https://developers.cloudflare.com/workers/examples)提供了幾個用例，請前往參考  
 在這裡我想放一個最基本的，Redirect

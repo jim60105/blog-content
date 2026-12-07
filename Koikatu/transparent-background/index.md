@@ -16,7 +16,7 @@ licenses = [ "GFDL 1.3" ]
 [extra]
 banner = "../preview/demo17.jpg"
 +++
-{{ youtube(id="1ooTUL_F4_s") }}
+{{<youtube id="1ooTUL_F4_s" />}}
 
 * 透明視窗和背景，可顯示和點擊視窗下的東西 (Click Through 功能)
 * 可以在 Maker、H Scene、MainGame 和 Studio 使用

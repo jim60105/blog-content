@@ -14,7 +14,7 @@ licenses = [ "GFDL 1.3" ]
 card = "../preview/demo20.png"
 +++
 
-{{ video(url="/Koikatu/preview/demo20.mp4", alt="Studio Menu Scrolling Text video", controls=true, loop=true, autoplay=true, muted=true) }}
+{{<video url="/Koikatu/preview/demo20.mp4" alt="Studio Menu Scrolling Text video" controls={true} loop={true} autoplay={true} muted={true} />}}
 
 * 在 Studio 的添加物品內，群組清單和分類清單文字添加滾動顯示功能
 * 滾動速度可在 Config 調節

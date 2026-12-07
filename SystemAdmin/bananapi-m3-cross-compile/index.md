@@ -145,9 +145,9 @@ Please choose a mode(1-6): 1
 
 接下來的步驟，務必選到正確的裝置
 
-{% alert(caution=true) %}
+{% <alert caution={true}> %}
 ※此記憶卡必定會清空，若有任何遺失本人概不負責※
-{% end %}
+{% </alert> %}
 
 ```bash
 sudo fdisk -l
@@ -181,9 +181,9 @@ sync
 dd if=/dev/zero of=/dev/sdf bs=4M
 ```
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 可以到[這裡](https://github.com/Xfennec/progress)安裝 progress 觀看 dd 進度
-{% end %}
+{% </alert> %}
 
 刷入官方提供之鏡像檔，請選 Android 跟 Berryboot 以外的傢伙  
 此處我以 ArchLinux 為例  

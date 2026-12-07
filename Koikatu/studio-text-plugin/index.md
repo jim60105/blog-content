@@ -15,16 +15,16 @@ banner = "../preview/demo6-2.JPG"
 featured = true
 +++
 
-{{ video(url="/Koikatu/preview/demo6.mp4", alt="Studio Text Plugin video", controls=true, loop=true, autoplay=true, muted=true) }}
+{{<video url="/Koikatu/preview/demo6.mp4" alt="Studio Text Plugin video" controls={true} loop={true} autoplay={true} muted={true} />}}
 
 * 從「add→アイテム→**2D 効果→文字 Text**」加載，右側選中後在 anim 選單編輯
 * 文字物件可修改字體、大小、樣式、顏色、錨點位置、對齊 (換行後顯示選項)
 * 可保存文字設定，以作為 NewText 的預設參數
 
-{% alert(tip=true) %}
+{% <alert tip={true}> %}
 建議分享 Scene 時一併分享使用的 Font  
 (It is recommended to share the Fonts used when sharing Scene.)
-{% end %}
+{% </alert> %}
 
 <!-- more -->
 

@@ -58,7 +58,7 @@ docker pull ghcr.io/jim60105/backup-dl:latest
 #### 影片下載
 
 * 底層使用 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 做下載 (別人 fork youtube-dl 出來擴充的專案)
-* 使用 archive.txt 做記錄，{{cg(body="不重覆下載影片")}}
+* 使用 archive.txt 做記錄，{% <cg> %}不重覆下載影片{% </cg> %}
 * 可傳入多個 Youtube 頻道，或是 Youtube 播放清單
 * **下載非 DASH 影片**  
   ([DASH 的解釋](https://zh.wikipedia.org/wiki/%E5%9F%BA%E4%BA%8EHTTP%E7%9A%84%E5%8A%A8%E6%80%81%E8%87%AA%E9%80%82%E5%BA%94%E6%B5%81)，簡單來說就是專給網路串流使用的技術格式，而這通常不是最好的影片)
@@ -69,8 +69,8 @@ docker pull ghcr.io/jim60105/backup-dl:latest
 #### 影片後處理
 
 * 使用 [ffmpeg](https://www.ffmpeg.org/) 做後處理
-* {%cg()%}內嵌封面縮圖{%end%}
-* {%cg()%}將影片描述寫入 metadata{%end%}
+* {% <cg> %}內嵌封面縮圖{% </cg> %}
+* {% <cg> %}將影片描述寫入 metadata{% </cg> %}
 * 影片統一打包為 mkv
 
 #### 上傳
@@ -83,11 +83,11 @@ docker pull ghcr.io/jim60105/backup-dl:latest
 #### 其它
 
 * 這是.NET Core Console Application，打包為 Linux Container
-* 採用{{cg(body="非同步設計")}}
+* 採用{% <cg> %}非同步設計{% </cg> %}
   * 每載完一部影片就會進入後處理 & 上傳程序
   * 多執行緒併行，最大化使用你的效能資源
-  * 每片上傳完成後立刻更新 archive.txt，{{cg(body="不會因中斷 container 而遺失進度")}}
-* 程式{{cg(body="重啟後重傳處理")}}  
+  * 每片上傳完成後立刻更新 archive.txt，{% <cg> %}不會因中斷 container 而遺失進度{% </cg> %}
+* 程式{% <cg> %}重啟後重傳處理{% </cg> %}  
   (程式啟動時會檢查是否有前次已下載，但未上傳完成的 mkv 暫存檔案，若有就直接重新上傳)
 
 使用方式

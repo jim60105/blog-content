@@ -17,11 +17,11 @@ licenses = [ "GFDL 1.3" ]
 card = "../preview/demo14.png"
 +++
 
-{{ youtube(id="zrIIoW44bsQ") }}
+{{<youtube id="zrIIoW44bsQ" />}}
 
-{% alert(important=true) %}
+{% <alert important={true}> %}
 必需要有實體雙顯示器才能使用
-{% end %}
+{% </alert> %}
 
 * 在 VMD 錄屏的同時操作 UI 或調整物件
 * 第二顯示器固定視角，並在主顯示器調整物件
@@ -47,7 +47,7 @@ card = "../preview/demo14.png"
 * **必需要有雙實體顯示器才能使用**
 * 兩個預設快捷鍵皆為「未設定」，到 Config 設定後才能使用
 * 副顯示器固定後，或修改畫面設定 (濾鏡等) 後，需要再次觸發啟動快捷鍵以進行畫面同步
-* 已知問題: {{cr(body="啟用雙螢幕後 F9 截圖會造成無回應")}} >> **請改用 F11**
+* 已知問題: {% <cr> %}啟用雙螢幕後 F9 截圖會造成無回應{% </cr> %} >> **請改用 F11**
 
 ## 需求依賴
 

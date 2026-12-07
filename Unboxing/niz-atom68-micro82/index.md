@@ -35,7 +35,7 @@ featured = true
 (我的 DEFT PRO 已支援跨裝置切換，故沒考慮 KVM)
 
 <figure>
-{{ image(url="k580-2.jpg") }}
+{{<image url="k580-2.jpg" />}}
 <figcaption>logi K580 和 ELECOM DEFT PRO</figcaption></figure>
 
 買了一個月後發現薄膜...... 打到手指會痛  
@@ -44,19 +44,19 @@ featured = true
 
 這是必要投資 (?) (・∀・) つ**⑩**
 
-第一把買了鴨鴨 SF {{color(color="#b45f06", body="茶軸")}}，確信了我喜歡 6X% 尺寸，並且影響到我的習慣配列  
+第一把買了鴨鴨 SF {% <color color="#b45f06"> %}茶軸{% </color> %}，確信了我喜歡 6X% 尺寸，並且影響到我的習慣配列  
 去掉數字鍵區是為了讓滑鼠和主鍵區更靠近，減少右手的移動  
 另外外接數字鍵盤放右前方，要用再拉過來就行  
 而編輯鍵區無法完全捨棄，只留下一排，搭配 Fn 使用也足夠了
 
 <figure>
-{{ image(url="duckySF.jpg") }}
+{{<image url="duckySF.jpg" />}}
 <figcaption>Ducky One 2 SF 鍵盤 + Ducky 英文側刻鍵帽混個性鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 第二把買了 NIZ ATOM68 靜電容...... 自此回不去機械軸惹 (((ﾟДﾟ;)))
 
 <figure>
-{{ image(url="niz_ori.jpg") }}
+{{<image url="niz_ori.jpg" />}}
 <figcaption>NIZ ATOM68 (原裝側刻鍵帽)</figcaption></figure>
 
 第三把是 NIZ MICRO82 靜電容  
@@ -65,13 +65,13 @@ featured = true
 其實 F 列是挺有用的，不考慮攜帶的話就買 82 吧
 
 <figure>
-{{ image(url="IMG_20200709_135941.jpg") }}
+{{<image url="IMG_20200709_135941.jpg" />}}
 <figcaption>NIZ MICRO82 (原裝側刻鍵帽)</figcaption></figure>
 
 ## 軸體
 
 <figure>
-{{ image(url="switch2.jpg") }}
+{{<image url="switch2.jpg" />}}
 <figcaption>官宣</figcaption></figure>
 
 NIZ 鍵盤最大的特色就是 **NIZ 靜電容軸**
@@ -86,21 +86,21 @@ NIZ 鍵盤最大的特色就是 **NIZ 靜電容軸**
 
 [![十字軸](switch.jpg)](switch.jpg)
 
-打感跟所有的 Cherry MX 軸都不一樣，最接近的應該是{{color(color="#cccccc", body="銀軸")}}、{{color(color="red", body="紅軸")}}。  
-和朋友的 {{color(color="#f4cccc", body="RF 靜電容")}}比較，感覺 RF 更加彈彈，而 NIZ 較為線性  
+打感跟所有的 Cherry MX 軸都不一樣，最接近的應該是{% <color color="#cccccc"> %}銀軸{% </color> %}、{% <color color="red"> %}紅軸{% </color> %}。  
+和朋友的 {% <color color="#f4cccc"> %}RF 靜電容{% </color> %}比較，感覺 RF 更加彈彈，而 NIZ 較為線性  
 (不過朋友的 RF 是全域 45g，我的 NIZ 是全域 35g，這部份也是有影響)
 
 我買的是 35g 版本，感覺是比銀軸再更輕手，但並不會容易誤觸。  
 喜歡重手的人可加彈簧調整或購買 45g 版本。 (彈簧買鍵盤有送一些)
 
 **個人認為，靜電容軸可以當成線性軸的進階選擇**  
-讓我比喻的話： {{ch(body="若紅銀黑是矽膠奶子；那靜電容就是真奶子")}}
+讓我比喻的話： {% <ch> %}若紅銀黑是矽膠奶子；那靜電容就是真奶子{% </ch> %}
 
 <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fjim60105%2Fvideos%2F3394305090589078%2F&show_text=true&width=734&appId=1580838158850020&height=412" width="734" height="505" style="border:none;margin:0px auto;background-color:white" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media" allowFullScreen="true"></iframe>
 
 ## 聲音
 
-{{ youtube(id="-1vwM_PBqck", start=612) }}
+{{<youtube id="-1vwM_PBqck" start="612" />}}
 
 軟綿綿\~\~
 
@@ -140,17 +140,17 @@ NIZ 提供的軟體非常棒，可視化介面比鴨鴨的硬體 Macro 簡單太
 像我的配列在 I 會跟藍芽鍵打架，把左右 Fn 分開真的是 100 分設計
 
 <figure>
-{{ image(url="software2.png") }}
+{{<image url="software2.png" />}}
 <figcaption>Fn 鍵和各特殊鍵都可以自訂位置，像我是把左 Fn 放在 Caps Lock</figcaption></figure>
 
 <figure>
-{{ image(url="software3.png") }}
+{{<image url="software3.png" />}}
 <figcaption>也可以設定巨集等，功能豐富</figcaption></figure>
 
 ## 藍芽雙模
 
 <figure>
-{{ image(url="bluetooth.jpg") }}
+{{<image url="bluetooth.jpg" />}}
 <figcaption>官宣</figcaption></figure>
 
 我買的兩把都是雙模版本，就是說支援有線、無線藍芽兩種連線方式
@@ -160,7 +160,7 @@ NIZ 提供的軟體非常棒，可視化介面比鴨鴨的硬體 Macro 簡單太
 藍芽有倆模式可調: 遊戲模式、節能模式  
 我個人只用遊戲模式，在日常打字使用感覺不出來延遲  
 電池續航沒有測試過，我幾乎都插著電使用  
-那是因為，這鍵盤可以{{cg(body="「插著有線供電的同時以藍芽輸入」")}}，這特別適合我這種在辦公室定點切換著用的情境
+那是因為，這鍵盤可以{% <cg> %}「插著有線供電的同時以藍芽輸入」{% </cg> %}，這特別適合我這種在辦公室定點切換著用的情境
 
 特別提醒: **藍芽版本帶有電池，買到台灣空運要走特貨**
 
@@ -184,74 +184,74 @@ NIZ 提供的軟體非常棒，可視化介面比鴨鴨的硬體 Macro 簡單太
 
 ## 曬圖
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 請特別注意，下圖不是原裝鍵帽和預設配列
-{% end %}
+{% </alert> %}
 
 ### ATOM68
 
 <figure>
-{{ image(url="1.jpg") }}
+{{<image url="1.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + 世界之旅鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="2.jpg") }}
+{{<image url="2.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + 世界之旅鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="3.jpg") }}
+{{<image url="3.jpg" />}}
 <figcaption>Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="4.jpg") }}
+{{<image url="4.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + 世界之旅鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="5.jpg") }}
+{{<image url="5.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + 世界之旅鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="6.jpg") }}
+{{<image url="6.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + 世界之旅鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="7.jpg") }}
+{{<image url="7.jpg" />}}
 <figcaption>Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="switch.jpg") }}
+{{<image url="switch.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + NIZ 原裝側刻鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="niz_ori.jpg") }}
+{{<image url="niz_ori.jpg" />}}
 <figcaption>NIZ ATOM68 靜電容鍵盤 + NIZ 原裝側刻鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 ### MICRO82
 
 <figure>
-{{ image(url="preview.JPG") }}
+{{<image url="preview.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽</figcaption></figure>
 
 <figure>
-{{ image(url="DSC07209.JPG") }}
+{{<image url="DSC07209.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="DSC07212.JPG") }}
+{{<image url="DSC07212.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="DSC07215.JPG") }}
+{{<image url="DSC07215.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="DSC07219.JPG") }}
+{{<image url="DSC07219.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="DSC07225.JPG") }}
+{{<image url="DSC07225.JPG" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + SA 午夜鍵帽 + Zenzo 原木手托</figcaption></figure>
 
 <figure>
-{{ image(url="IMG_20200709_135941.jpg") }}
+{{<image url="IMG_20200709_135941.jpg" />}}
 <figcaption>NIZ MICRO82 靜電容鍵盤 + NIZ 原裝側刻鍵帽</figcaption></figure>

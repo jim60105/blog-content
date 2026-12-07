@@ -19,7 +19,7 @@ featured = true
   id = "agzcgn5gx37i00v6"
 +++
 
-{{ youtube(id="xuc4Buob22o") }}
+{{<youtube id="xuc4Buob22o" />}}
 
 ![GitHub tag](https://img.shields.io/github/tag/jim60105/YoutubeClipPlaylist?style=for-the-badge#badge) ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/jim60105/YoutubeClipPlaylist?style=for-the-badge#badge) ![LICENSE](https://img.shields.io/github/license/jim60105/YoutubeClipPlaylist?style=for-the-badge#badge)  
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kdlhjpdoaabhpolkaghkjklfcdfjapkh?style=for-the-badge#badge)](https://chrome.google.com/webstore/detail/youtube-clip-playlist/kdlhjpdoaabhpolkaghkjklfcdfjapkh#badge) ![Chrome Web Store](https://img.shields.io/chrome-web-store/users/kdlhjpdoaabhpolkaghkjklfcdfjapkh?style=for-the-badge#badge) ![Bootstrap](https://img.shields.io/static/v1?style=for-the-badge\&message=Bootstrap\&color=7952B3\&logo=Bootstrap\&logoColor=FFFFFF\&label=#badge) ![TypeScript](https://img.shields.io/static/v1?style=for-the-badge\&message=TypeScript\&color=3178C6\&logo=TypeScript\&logoColor=FFFFFF\&label=#badge) ![Webpack](https://img.shields.io/static/v1?style=for-the-badge\&message=Webpack\&color=222222\&logo=Webpack\&logoColor=8DD6F9\&label=#badge)  
@@ -42,7 +42,7 @@ featured = true
 
 ## 安裝方法
 
-* 參照[這篇文章](@/Frontend/media-autoplay-on-browser/index.md)，設定下方網域的{{cg(body="允許自動播放")}}
+* 參照[這篇文章](@/Frontend/media-autoplay-on-browser/index.md)，設定下方網域的{% <cg> %}允許自動播放{% </cg> %}
 
   * `https://www.youtube.com:443`
   * `https://twitcasting.tv:443`
@@ -105,7 +105,7 @@ featured = true
 
 此專案有一支排程程式，自動從網路上蒐集歌詞，請在 UI 的 Settings 頁啟用。  
 歌詞來源為 [網易雲音樂](https://music.163.com/)，以 GitHub Workflow 定時將播放清單使用的歌詞[轉存至 GitHub](https://github.com/YoutubeClipPlaylist/Lyrics/tree/lyrics)，然後再讓客戶端存取 GitHub。  
-經過這層轉存，{{cg(body="你不會直接存取網易雲音樂站台")}}，請安心使用。
+經過這層轉存，{% <cg> %}你不會直接存取網易雲音樂站台{% </cg> %}，請安心使用。
 
 > 注意，這是附加功能！  
 > 由於歌詞皆為自動化搜尋匹配，能預期會有大量的錯誤情況發生。  

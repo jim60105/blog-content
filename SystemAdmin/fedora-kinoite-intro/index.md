@@ -22,11 +22,11 @@ withAI = "使用 GitHub Copilot 搭配 Claude Opus 4.5 寫作"
   url = "https://gemini.google.com/share/f8284c73367d"
   description = "Made with Nano Banana Pro by Gemini 3"
 +++
-{% alert(edit=true) %}
+{% <alert edit={true}> %}
 這篇文章是我寫給同事的指南，放在公司電腦的桌面上，目的是讓下一位接手這台電腦的人能夠順利使用 Fedora Kinoite，而不是把它重灌成 Ubuntu 或 Windows 🙏
 
 也在這裡分享給大家參考。
-{% end %}
+{% </alert> %}
 
 Hi, 我是 Jim。
 
@@ -40,15 +40,15 @@ Hi, 我是 Jim。
 
 Fedora Kinoite 帶來幾個傳統系統做不到的好處：
 
-{{ cg(body="系統永遠不會壞掉") }}：更新是原子化操作，要嘛整個成功、要嘛整個失敗。不會發生「更新到一半斷電，系統就開不了機」的慘況。每次更新前都會自動保留前一個版本，出問題可以隨時 rollback 回去。
+{% <cg> %}系統永遠不會壞掉{% </cg> %}：更新是原子化操作，要嘛整個成功、要嘛整個失敗。不會發生「更新到一半斷電，系統就開不了機」的慘況。每次更新前都會自動保留前一個版本，出問題可以隨時 rollback 回去。
 
-{{ cg(body="開發環境乾淨隔離") }}：透過 Toolbx 容器，你可以為每個專案建立獨立的開發環境。Python 3.10 和 Python 3.12 專案能各自有自己的容器，刪掉容器就能清除所有髒東西，不會像傳統系統那樣越用越亂。
+{% <cg> %}開發環境乾淨隔離{% </cg> %}：透過 Toolbx 容器，你可以為每個專案建立獨立的開發環境。Python 3.10 和 Python 3.12 專案能各自有自己的容器，刪掉容器就能清除所有髒東西，不會像傳統系統那樣越用越亂。
 
-{{ cg(body="SELinux 預設開啟且完整支援") }}：這是企業級的安全機制，可以防止惡意程式取得不該有的權限。很多人在其他發行版會因為「太麻煩」而關掉它，但 Kinoite 的設計讓你幾乎不會遇到 SELinux 造成的問題，因為大部分軟體都跑在容器或 Flatpak 沙盒裡。
+{% <cg> %}SELinux 預設開啟且完整支援{% </cg> %}：這是企業級的安全機制，可以防止惡意程式取得不該有的權限。很多人在其他發行版會因為「太麻煩」而關掉它，但 Kinoite 的設計讓你幾乎不會遇到 SELinux 造成的問題，因為大部分軟體都跑在容器或 Flatpak 沙盒裡。
 
-{{ cg(body="由 Red Hat 贊助") }}：Fedora 是 RHEL 的上游，這裡學到的東西可以直接套用到企業環境。
+{% <cg> %}由 Red Hat 贊助{% </cg> %}：Fedora 是 RHEL 的上游，這裡學到的東西可以直接套用到企業環境。
 
-{{ cg(body="它是 Linux") }}：Linux 是自由的。我喜歡自由，我希望你也喜歡。😉
+{% <cg> %}它是 Linux{% </cg> %}：Linux 是自由的。我喜歡自由，我希望你也喜歡。😉
 
 <!-- more -->
 
@@ -267,7 +267,7 @@ podman run -d -p 8080:80 nginx
 
 如果真的需要 Docker 請照這個方式安裝： <https://discussion.fedoraproject.org/t/installing-docker-on-silverblue/119610/5>
 
-請特別注意，{{ cr(body="我們公司只能安裝 Docker CE，不能安裝 Docker Desktop!") }}
+請特別注意，{% <cr> %}我們公司只能安裝 Docker CE，不能安裝 Docker Desktop!{% </cr> %}
 
 > Docker Desktop 作為 Docker Personal 訂閱的一部分，對個人、非商業開源開發者、學生和教育工作者，以及員工少於 250 人且年收入低於 1,000 萬美元的小型企業免費提供。若公司有超過 250 名員工或年收入超過 1,000 萬美元，則需付費訂閱（Pro、Team 或 Business）才能商業使用 Docker Desktop。
 
@@ -279,7 +279,7 @@ rpm-ostree rebase fedora:fedora/43/x86_64/kinoite
 
 ### "Kinoite" 怎麼唸？
 
-{{ youtube(id="xlsnb3snVZc", start=67) }}
+{{<youtube id="xlsnb3snVZc" start="67" />}}
 
 ---
 

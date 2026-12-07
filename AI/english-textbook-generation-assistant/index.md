@@ -28,16 +28,16 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 > 老爸的英文教材
 >
 > ---
-> {{ youtube(id="RveajhHL7Q4") }}
+> {{<youtube id="RveajhHL7Q4" />}}
 
 我爸每天會使用 **ChatGPT** 為我兩個就讀建中的弟弟製作英文教材。他每天都會發一篇在我們家的 Messenger 群組裡，他已經做了一整個系列。
 
-深入了解後，我發現我爸每天會花費{{ cr(body="約 50 分鐘")}}製作這些教材，大部分時間用於與 ChatGPT 互動，以產生所需的文章內容並確保格式一致。
+深入了解後，我發現我爸每天會花費{% <cr> %}約 50 分鐘{% </cr> %}製作這些教材，大部分時間用於與 ChatGPT 互動，以產生所需的文章內容並確保格式一致。
 
 50 分鐘！  
 這是一個相當可觀的時間，尤其是在他每天都重複進行的情況之下 😮
 
-作為 AI 應用開發者，我認為這是一個很適合通過 AI workflow 來自動化的需求案例。因此，我開發了「英文教材產生助手 (English Textbook Generation Assistant)」 Coze bot ，{{cg(body="目標是將我爸的需求轉成工作流，實現高度自動化。")}}
+作為 AI 應用開發者，我認為這是一個很適合通過 AI workflow 來自動化的需求案例。因此，我開發了「英文教材產生助手 (English Textbook Generation Assistant)」 Coze bot ，{% <cg> %}目標是將我爸的需求轉成工作流，實現高度自動化。{% </cg> %}
 
 在接下來的章節中，我會介紹這個 AI 助手的核心功能、Workflow 設計和技術選擇，以及實際應用效果。這個案例展示了日常任務的自動化，也為 AI 在教育領域的應用提供了一個範例。我希望能展示 AI 在提升日常工作效率方面的潛力，並激發更多人思考如何在自己的領域中應用 AI 技術。
 
@@ -45,7 +45,7 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 
 ## 英文教材產生助手 English textbook generation assistant
 
-> {{ image(url="coze.png", alt="Coze store screenshot") }}
+> {{<image url="coze.png" alt="Coze store screenshot" />}}
 > 英文教材產生助手 - Coze AI Agent
 >
 > ---
@@ -53,7 +53,7 @@ archive = "由於 [Coze 下架 Asynchronous operation 功能](https://www.coze.c
 
 <aside>
 
-{{ image(url="logo.png", alt="Logo of English textbook generation assistant") }}
+{{<image url="logo.png" alt="Logo of English textbook generation assistant" />}}
 </aside>
 
 **它能夠根據給定的單字和概念自動產生英文課文。這篇課文包含了目標單字，並能巧妙地融入指定的主題或概念。** 課文設計以對話的形式呈現，確保內容生動有趣，易於理解和記憶。**另一個主要功能是中文翻譯。** AI 助手會為產生的英文課文提供逐句對照的中文翻譯。這種對照形式有助於學習者理解英文句子的結構和意義。
@@ -74,7 +74,7 @@ AI 英文教材產生助手通過自動化和個性化，提高了英語教材�
 
 ### 輸入處理
 
-{{ image(url="1.png", alt="輸入處理") }}
+{{<image url="1.png" alt="輸入處理" />}}
 
 首先，系統接收使用者的輸入。使用者可以提供特定的單字列表和文章主題。如果使用者沒有提供，系統會自動從高中 7000 單字庫中按照難易度平均選取 20 個單字，同時從數十個優良主題中隨機抽選一個。
 
@@ -87,13 +87,13 @@ AI 英文教材產生助手通過自動化和個性化，提高了英語教材�
 
 ### 單字解釋
 
-{{ image(url="2.png", alt="單字解釋") }}
+{{<image url="2.png" alt="單字解釋" />}}
 
 在這一步驟中，我選擇使用 GPT-4o mini 模型。GPT-4o mini 在處理直觀的任務上表現出色，能夠快速產生正確的單字解釋和例句。
 
 ### 英文課文
 
-{{ image(url="3.png", alt="英文課文") }}
+{{<image url="3.png" alt="英文課文" />}}
 
 這是整個流程中最關鍵的步驟，我選擇了 Claude 3.5 Sonnet 模型。Claude 在文章產生跟脈絡理解方面表現優異，能夠根據給定的單字和主題創作出連貫、有趣的課文。它的創意寫作能力使得產生的內容更加生動有趣。
 
@@ -101,31 +101,31 @@ AI 英文教材產生助手通過自動化和個性化，提高了英語教材�
 
 ### 中文翻譯
 
-{{ image(url="4.png", alt="中文翻譯") }}
+{{<image url="4.png" alt="中文翻譯" />}}
 
 課文產生後，我再次使用 GPT-4o mini 模型進行翻譯。在每個不同的任務使用不同的 AI 模型，充分發揮各個模型的優勢，以獲得最佳的性價比。
 
 ### 內容整合
 
-{{ image(url="5.png", alt="內容整合") }}
+{{<image url="5.png" alt="內容整合" />}}
 
 最後，將前面產生的所有內容 (單字解釋、英文課文、中文翻譯) 整合到一個固定格式的文字檔中，讓每次產生的教材格式統一。
 
 ### TTS 音檔
 
-{{ image(url="6.png", alt="TTS 音檔") }}
+{{<image url="6.png" alt="TTS 音檔" />}}
 
-{{ image(url="7.png", alt="TTS 輸出") }}
+{{<image url="7.png" alt="TTS 輸出" />}}
 
 這是一個附加功能，我使用 TTS (文字轉語音) 技術將英文課文轉換為音檔。我利用了微軟免費提供的 Edge TTS 服務來達成這個任務。
 
-在實作這個流程時遇到了一個小小的地雷，那就是微軟的 Edge TTS 服務有時會發生 Timeout。{{cr(body="Coze 的文件明寫了 Plugin Timeout 時間是 3 分鐘，但我實際運行時發現在 60 秒就會 Timeout。")}}而這個問題我透過拆分流程來解決。
+在實作這個流程時遇到了一個小小的地雷，那就是微軟的 Edge TTS 服務有時會發生 Timeout。{% <cr> %}Coze 的文件明寫了 Plugin Timeout 時間是 3 分鐘，但我實際運行時發現在 60 秒就會 Timeout。{% </cr> %}而這個問題我透過拆分流程來解決。
 
 - 將 TTS 部份獨立出來為另一個指令，這樣使用者可以單獨運行，而不怕在最後發生 Timeout 時會使整個流程失敗。執行 TTS 指令並不會耗用 Coze Credits，因此使用者可以放心的重覆嘗試。
 - 再來將整個輸出拆成三段，降低每個音檔的長度以避免 Timeout，同時以平行處理的方式提高效率。
 - 當它還是失敗的時候... 提供使用者一個[外部連結](https://huggingface.co/spaces/innoai/Edge-TTS-Text-to-Speech)，讓他們自行產生音檔 😅
 
-{{ image(url="edge_tts.png", alt="Edge TTS") }}
+{{<image url="edge_tts.png" alt="Edge TTS" />}}
 
 ## 成果展示
 
