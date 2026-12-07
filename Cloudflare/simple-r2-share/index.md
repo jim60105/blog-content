@@ -2,7 +2,7 @@
 title = "用 Cloudflare R2 與 Pages Functions 打造唯讀檔案分享頁（Simple R2 Share）"
 description = "PHP 重大漏洞之後，我把 NAS 上的 Nextcloud 關掉，把外掛檔案搬到 Cloudflare R2，再用 Cloudflare Pages Functions 即時產生唯讀分享頁。這篇說明需求、架構、短網址原理與 R2 免費額度的成本試算，建置步驟放在後半段。"
 date = 2026-11-15T08:37:31Z
-updated = 2026-12-07T14:13:15Z
+updated = 2026-12-07T22:27:30Z
 draft = false
 
 [taxonomies]
