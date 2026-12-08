@@ -1,6 +1,6 @@
 +++
 title = "用 Cloudflare R2 與 Pages Functions 打造唯讀檔案分享頁（Simple R2 Share）"
-description = "PHP 重大漏洞之後，我把 NAS 上的 Nextcloud 關掉，把外掛檔案搬到 Cloudflare R2，再用 Cloudflare Pages Functions 即時產生唯讀分享頁。這篇說明需求、架構、短網址原理與 R2 免費額度的成本試算，建置步驟放在後半段。"
+description = "從 2020 年開始，我把戀活外掛放在自家 NAS 的 Nextcloud 上分享。上個月 PHP 爆出重大漏洞，我決定把 Nextcloud 關掉，把檔案搬到 Cloudflare R2，再用我自己寫的 Simple R2 Share 產生分享頁。這套工具的程式碼已經開源。這篇文章記錄我搬家的理由和架構上的取捨，後半段是部署與設定步驟。"
 date = 2026-11-15T08:37:31Z
 updated = 2026-12-07T22:27:30Z
 draft = false
@@ -17,7 +17,7 @@ withAI = "本篇文章和 Claude Fable 5.2、Claude Opus 5.5 協作撰寫"
   id = "auhg5o5v33oy002o"
 +++
 
-從 2020 年開始，我把戀活外掛放在自家 NAS 的 Nextcloud 上分享。上個月 PHP 爆出重大漏洞，我乾脆把 Nextcloud 關掉，把檔案搬到 Cloudflare R2，再用我自己寫的 [Simple R2 Share][repo] 產生分享頁。這套工具的程式碼已經開源。這篇文章記錄我搬家的理由和架構上的取捨，後半段是部署與設定步驟。
+從 2020 年開始，我把戀活外掛放在自家 NAS 的 Nextcloud 上分享。上個月 PHP 爆出重大漏洞，我決定把 Nextcloud 關掉，把檔案搬到 Cloudflare R2，再用我自己寫的 [Simple R2 Share][repo] 產生分享頁。這套工具的程式碼已經開源。這篇文章記錄我搬家的理由和架構上的取捨，後半段是部署與設定步驟。
 
 > Simple R2 Share  
 > 一套公開 Cloudflare R2 儲存貯體專用的唯讀資料夾分享頁面  
